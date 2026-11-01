@@ -242,11 +242,6 @@ export default function ProductDetailView({ product }: { product: Product }) {
     setReviewError("");
     setReviewSuccess("");
 
-    if (!reviewName.trim() || !reviewComment.trim()) {
-      setReviewError("Lütfen adınızı ve yorumunuzu giriniz.");
-      return;
-    }
-
     setIsSubmittingReview(true);
     try {
       const res = await fetch("/api/reviews", {
@@ -268,10 +263,15 @@ export default function ProductDetailView({ product }: { product: Product }) {
         setReviewComment("");
         setReviewRating(5);
       } else {
-        setReviewError(data.error || "Yorum kaydedilemedi.");
+        setReviewError(
+          data.error ||
+            "Bu ürüne yorum yapabilmek için ürünü satın almış olmanız gerekmektedir."
+        );
       }
     } catch {
-      setReviewError("Bir hata oluştu, lütfen tekrar deneyiniz.");
+      setReviewError(
+        "Bu ürüne yorum yapabilmek için ürünü satın almış olmanız gerekmektedir."
+      );
     } finally {
       setIsSubmittingReview(false);
     }
@@ -927,9 +927,27 @@ export default function ProductDetailView({ product }: { product: Product }) {
                     onSubmit={handleReviewSubmit}
                     className="border-t border-white/10 pt-4 space-y-3"
                   >
-                    <h4 className="text-xs font-bold text-white">
-                      Yorum Yazın
-                    </h4>
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-bold text-white">
+                        Yorum Yazın
+                      </h4>
+                      <span className="text-[10px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 rounded-full px-2.5 py-0.5">
+                        🔒 Doğrulanmış Satın Alım
+                      </span>
+                    </div>
+
+                    <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200 flex items-start gap-2">
+                      <span className="text-sm shrink-0">⚠️</span>
+                      <span>
+                        <strong>Bilgilendirme:</strong> Bu ürüne yorum
+                        yapabilmek için ürünü{" "}
+                        <strong className="underline">
+                          satın almış olmanız gerekmektedir
+                        </strong>
+                        . Yalnızca ürünü satın alan müşterilerimiz değerlendirme
+                        yapabilir.
+                      </span>
+                    </div>
 
                     {reviewSuccess && (
                       <div className="rounded-xl bg-emerald-500/20 border border-emerald-500/30 p-2.5 text-xs text-emerald-200">
@@ -937,8 +955,9 @@ export default function ProductDetailView({ product }: { product: Product }) {
                       </div>
                     )}
                     {reviewError && (
-                      <div className="rounded-xl bg-rose-500/20 border border-rose-500/30 p-2.5 text-xs text-rose-200">
-                        {reviewError}
+                      <div className="rounded-xl bg-rose-500/20 border border-rose-500/40 p-3 text-xs font-semibold text-rose-200 flex items-center gap-2">
+                        <span>🚫</span>
+                        <span>{reviewError}</span>
                       </div>
                     )}
 

@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSiteUrl } from "@/lib/seo";
-import { getProductImageUrl } from "@/lib/utils/productImage";
+import { getArticles } from "@/lib/services/articlesService";
+
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
@@ -14,6 +16,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
+    },
+    {
+      url: `${siteUrl}/bilgilendirme`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     {
       url: `${siteUrl}/hakkimizda`,
@@ -57,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   // 3. Dynamic Products
-  let productRoutes: MetadataRoute.Sitemap = [];
+  const productRoutes: MetadataRoute.Sitemap = [];
   try {
     const products = await prisma.product.findMany({
       where: {
@@ -67,7 +75,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         id: true,
         name: true,
         category: true,
-        image: true,
         updatedAt: true,
       },
     });
@@ -76,21 +83,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (prod.category) {
         categoryNames.add(prod.category);
       }
-      const namedImg = prod.image
-        ? getProductImageUrl(prod.image, prod.name, 1)
-        : null;
       productRoutes.push({
         url: `${siteUrl}/product/${prod.id}`,
         lastModified: prod.updatedAt || now,
         changeFrequency: "weekly",
         priority: 0.9,
-        images: namedImg
-          ? [namedImg.startsWith("http") ? namedImg : `${siteUrl}${namedImg}`]
-          : undefined,
       });
     }
   } catch (error) {
     console.error("Error generating product sitemap entries:", error);
+  }
+
+  // 4. Informational Articles
+  const articleRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const articles = await getArticles(true);
+    for (const art of articles) {
+      articleRoutes.push({
+        url: `${siteUrl}/bilgilendirme/${encodeURIComponent(art.slug)}`,
+        lastModified: art.updatedAt ? new Date(art.updatedAt) : now,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      });
+    }
+  } catch (error) {
+    console.error("Error generating article sitemap entries:", error);
   }
 
   const categoryRoutes: MetadataRoute.Sitemap = Array.from(categoryNames).map(
@@ -102,5 +119,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes];
+  return [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...productRoutes,
+    ...articleRoutes,
+  ];
 }

@@ -106,22 +106,26 @@ export default function HeaderClient({
 
         {/* Main Header */}
         <div className="mx-auto flex max-w-7xl items-center justify-between px-3.5 sm:px-6 py-2.5 sm:py-3.5">
-          {/* Brand Logo & Mobile Toggle */}
+          {/* Brand Logo & Left Options Toggle */}
           <div className="flex items-center gap-3">
-            {/* Mobile Hamburger Button */}
+            {/* Left Side Options Drawer Button (Visible on all devices) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:border-[#c8a165]/50 transition shadow-sm active:scale-95"
-              aria-label="Menüyü Aç"
+              className="flex items-center gap-2 p-2 sm:px-3 sm:py-2 rounded-xl bg-white/5 border border-white/10 text-zinc-200 hover:text-[#e5c184] hover:border-[#c8a165]/50 transition shadow-sm active:scale-95 cursor-pointer"
+              aria-label="Seçenekler Menüsünü Aç"
+              title="Seçenekler & Bilgilendirme Menüsü"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-[#c8a165]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 ) : (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
                 )}
               </svg>
+              <span className="hidden sm:inline text-xs font-semibold tracking-wide">
+                Seçenekler
+              </span>
             </button>
 
             <Link href="/" className="flex items-center gap-3 sm:gap-4 group">
@@ -367,9 +371,9 @@ export default function HeaderClient({
         </div>
       </header>
 
-      {/* Mobile Drawer Slide-Out Menu */}
+      {/* Left Options Slide-Out Menu (Soldaki Seçenekler Menüsü) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
+        <div className="fixed inset-0 z-50">
           {/* Backdrop Blur Overlay */}
           <div
             className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity animate-fade-in"
@@ -377,7 +381,7 @@ export default function HeaderClient({
           />
 
           {/* Drawer Content */}
-          <div className="fixed inset-y-0 left-0 w-[82%] max-w-[340px] bg-[#0c0e17] border-r border-white/10 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto z-50">
+          <div className="fixed inset-y-0 left-0 w-[85%] max-w-[360px] bg-[#0c0e17] border-r border-white/10 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto z-50">
             <div>
               {/* Drawer Header */}
               <div className="flex items-center justify-between pb-5 border-b border-white/10">
@@ -386,7 +390,7 @@ export default function HeaderClient({
                 </Link>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white"
+                  className="p-2 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white cursor-pointer"
                 >
                   ✕
                 </button>
@@ -434,6 +438,37 @@ export default function HeaderClient({
                 </nav>
               </div>
 
+              {/* Bilgilendirme Amaçlı Yazılar (Soldaki Seçenekler Kısmı) */}
+              <div className="mt-6">
+                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#c8a165]">
+                  BİLGİLENDİRME & REHBER
+                </span>
+                <div className="mt-3 space-y-2">
+                  <Link
+                    href="/bilgilendirme"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-gradient-to-r from-[#c8a165]/20 to-[#c8a165]/5 hover:from-[#c8a165]/30 hover:to-[#c8a165]/15 border border-[#c8a165]/40 text-[#e5c184] transition shadow-md"
+                  >
+                    <span className="flex items-center gap-3 text-sm font-bold">
+                      <span>📖</span>
+                      <span>Bilgilendirme Yazıları</span>
+                    </span>
+                    <span className="text-[#c8a165] text-xs font-bold">İncele →</span>
+                  </Link>
+
+                  {user?.role === "ADMIN" && (
+                    <Link
+                      href="/admin/articles"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-zinc-200 hover:text-[#e5c184] transition"
+                    >
+                      <span>✍️ Yeni Bilgilendirme Yazısı Yaz</span>
+                      <span>→</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+
               {/* Corporate Links */}
               <div className="mt-6">
                 <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500">
@@ -452,7 +487,7 @@ export default function HeaderClient({
                     onClick={() => setMobileMenuOpen(false)}
                     className="block px-3 py-2 text-sm text-zinc-300 hover:text-[#c8a165] transition"
                   >
-                    İletişim & Konum
+                    İletişim
                   </Link>
                   <Link
                     href="/sozlesmeler/mesafeli-satis"

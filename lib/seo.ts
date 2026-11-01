@@ -5,12 +5,22 @@
 import { getProductImageUrl } from "@/lib/utils/productImage";
 
 export function getSiteUrl(): string {
-  const url =
+  const raw =
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
     "https://lumeratasarim.com";
-  // Ensure no trailing slash
-  return url.replace(/\/$/, "");
+
+  // Ensure canonical production domain is always https://lumeratasarim.com
+  // Never emit .vercel.app preview URLs or redirecting www. URLs in sitemaps/canonicals
+  if (
+    process.env.NODE_ENV === "production" ||
+    raw.includes("vercel.app") ||
+    raw.includes("lumeratasarim.com")
+  ) {
+    return "https://lumeratasarim.com";
+  }
+
+  return raw.replace(/\/$/, "");
 }
 
 export const SITE_NAME = "LUMERA";
@@ -35,10 +45,11 @@ export const DEFAULT_KEYWORDS = [
   "lumera",
 ];
 
-export function generateOrganizationSchema(siteUrl: string, settings?: Record<string, string>) {
+export function generateOrganizationSchema(
+  siteUrl: string,
+  settings?: Record<string, string>
+) {
   const phone = settings?.contactPhone || "+90 535 874 69 09";
-  const email = settings?.contactEmail || "lumeratasarim@gmail.com";
-  const address = settings?.contactAddress || "Kastamonu / Tosya, Türkiye";
 
   return {
     "@context": "https://schema.org",
@@ -52,13 +63,6 @@ export function generateOrganizationSchema(siteUrl: string, settings?: Record<st
       caption: SITE_NAME,
     },
     description: SITE_DEFAULT_DESCRIPTION,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: address,
-      addressLocality: "Kastamonu",
-      addressRegion: "Tosya",
-      addressCountry: "TR",
-    },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -128,7 +132,10 @@ export interface ProductSchemaInput {
   dimensions?: string;
 }
 
-export function generateProductSchema(product: ProductSchemaInput, siteUrl: string) {
+export function generateProductSchema(
+  product: ProductSchemaInput,
+  siteUrl: string
+) {
   const mainImgPath = getProductImageUrl(product.image, product.name, 1);
   const images = [
     mainImgPath.startsWith("http") ? mainImgPath : `${siteUrl}${mainImgPath}`,
@@ -146,7 +153,9 @@ export function generateProductSchema(product: ProductSchemaInput, siteUrl: stri
     "@id": `${productUrl}#product`,
     name: product.name,
     image: images.length > 0 ? images : undefined,
-    description: product.description?.replace(/<[^>]*>?/gm, "").slice(0, 500) || product.name,
+    description:
+      product.description?.replace(/<[^>]*>?/gm, "").slice(0, 500) ||
+      product.name,
     sku: `LUMERA-${product.id}`,
     mpn: `LUM-${product.id}`,
     brand: {
@@ -160,7 +169,7 @@ export function generateProductSchema(product: ProductSchemaInput, siteUrl: stri
       url: productUrl,
       priceCurrency: "TRY",
       price: product.price,
-      priceValidUntil: "2026-12-31",
+      priceValidUntil: "2027-12-31",
       itemCondition: "https://schema.org/NewCondition",
       availability:
         product.stock > 0
@@ -170,13 +179,6 @@ export function generateProductSchema(product: ProductSchemaInput, siteUrl: stri
         "@type": "Organization",
         name: SITE_NAME,
       },
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "18",
-      bestRating: "5",
-      worstRating: "1",
     },
   };
 }
@@ -209,7 +211,8 @@ export function generateAboutPageSchema(siteUrl: string) {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     name: `Hakkımızda | ${SITE_NAME}`,
-    description: "Doğal masif ahşap, üst düzey zanaat ve modern estetiğin buluştuğu LUMERA Outdoor hikayesi.",
+    description:
+      "Doğal masif ahşap, üst düzey zanaat ve modern estetiğin buluştuğu LUMERA Outdoor hikayesi.",
     url: `${siteUrl}/hakkimizda`,
     mainEntity: {
       "@id": `${siteUrl}/#organization`,
@@ -217,12 +220,16 @@ export function generateAboutPageSchema(siteUrl: string) {
   };
 }
 
-export function generateContactPageSchema(siteUrl: string, settings?: Record<string, string>) {
+export function generateContactPageSchema(
+  siteUrl: string,
+  settings?: Record<string, string>
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: `İletişim & WhatsApp Sipariş Hattı | ${SITE_NAME}`,
-    description: "LUMERA iletişim bilgileri, adres, telefon ve doğrudan WhatsApp sipariş kanalı.",
+    description:
+      "LUMERA iletişim bilgileri ve doğrudan WhatsApp sipariş kanalı.",
     url: `${siteUrl}/iletisim`,
     mainEntity: generateOrganizationSchema(siteUrl, settings),
   };

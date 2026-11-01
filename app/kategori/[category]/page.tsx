@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import HeaderWrapper from "@/components/HeaderWrapper";
+import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import { prisma } from "@/lib/prisma";
 import JsonLd from "@/components/JsonLd";
@@ -80,8 +82,18 @@ export default async function CategoryPage({ params }: Props) {
     categoryFilter = ["Ateş Çukurları", "Ateş Çukuru"];
   } else if (decodedCategory === "Hamak") {
     categoryFilter = ["Hamak", "Hamak Serisi"];
-  } else if (decodedCategory === "Tamamlayıcı Ürünler" || decodedCategory === "Tamamlayıcı Ürün" || decodedCategory === "Aksesuar") {
-    categoryFilter = ["Tamamlayıcı Ürünler", "Tamamlayıcı Ürün", "Aksesuar", "Yedek Parça", "Minder"];
+  } else if (
+    decodedCategory === "Tamamlayıcı Ürünler" ||
+    decodedCategory === "Tamamlayıcı Ürün" ||
+    decodedCategory === "Aksesuar"
+  ) {
+    categoryFilter = [
+      "Tamamlayıcı Ürünler",
+      "Tamamlayıcı Ürün",
+      "Aksesuar",
+      "Yedek Parça",
+      "Minder",
+    ];
   }
 
   const products = await prisma.product.findMany({
@@ -112,11 +124,12 @@ export default async function CategoryPage({ params }: Props) {
   );
 
   return (
-    <main className="min-h-screen bg-[#090a0f] px-3.5 sm:px-6 py-10 sm:py-16 pb-28 md:pb-16 text-white">
+    <div className="min-h-screen bg-[#090a0f] text-white flex flex-col justify-between">
       <JsonLd data={collectionSchema} />
       <JsonLd data={breadcrumbSchema} />
+      <HeaderWrapper />
 
-      <div className="mx-auto max-w-7xl">
+      <main className="flex-1 mx-auto max-w-7xl w-full px-3.5 sm:px-6 py-10 sm:py-16 pb-28 md:pb-16">
         <p className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] sm:tracking-[0.3em] text-[#c8a165] uppercase">
           LUMERA COLLECTION
         </p>
@@ -155,7 +168,9 @@ export default async function CategoryPage({ params }: Props) {
             ))
           )}
         </div>
-      </div>
-    </main>
+      </main>
+
+      <Footer />
+    </div>
   );
-}
+}

@@ -22,20 +22,37 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const productId = Number(id);
-
-  if (isNaN(productId)) {
-    return {
-      title: "Ürün Bulunamadı",
-    };
+async function findProductByIdOrSlug(idOrSlug: string) {
+  const numericId = Number(idOrSlug);
+  if (!isNaN(numericId) && numericId > 0) {
+    return prisma.product.findUnique({
+      where: { id: numericId },
+      include: {
+        images: true,
+        reviews: {
+          where: { isApproved: true },
+          orderBy: { createdAt: "desc" },
+        },
+      },
+    });
   }
 
-  const product = await prisma.product.findUnique({
-    where: { id: productId },
-    include: { images: true },
+  const decodedSlug = decodeURIComponent(idOrSlug);
+  return prisma.product.findFirst({
+    where: { slug: decodedSlug },
+    include: {
+      images: true,
+      reviews: {
+        where: { isApproved: true },
+        orderBy: { createdAt: "desc" },
+      },
+    },
   });
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const product = await findProductByIdOrSlug(id);
 
   if (!product) {
     return {
@@ -47,29 +64,37 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const matLower = (product.material || "").toLowerCase();
   const isWood = Boolean(
     matLower.includes("ahşap") ||
-    matLower.includes("çam") ||
-    matLower.includes("gürgen") ||
-    matLower.includes("ladin") ||
-    matLower.includes("kestane") ||
-    matLower.includes("masif") ||
-    matLower.includes("kayın") ||
-    matLower.includes("teak") ||
-    matLower.includes("iroko")
+      matLower.includes("çam") ||
+      matLower.includes("gürgen") ||
+      matLower.includes("ladin") ||
+      matLower.includes("kestane") ||
+      matLower.includes("masif") ||
+      matLower.includes("kayın") ||
+      matLower.includes("teak") ||
+      matLower.includes("iroko")
   );
 
-  const isMetal = !isWood && Boolean(
-    matLower.includes("çelik") ||
-    matLower.includes("metal") ||
-    matLower.includes("alüminyum") ||
-    matLower.includes("demir") ||
-    product.name?.toLowerCase().includes("ateş") ||
-    product.category?.toLowerCase().includes("ateş") ||
-    product.name?.toLowerCase().includes("metal")
-  );
+  const isMetal =
+    !isWood &&
+    Boolean(
+      matLower.includes("çelik") ||
+        matLower.includes("metal") ||
+        matLower.includes("alüminyum") ||
+        matLower.includes("demir") ||
+        product.name?.toLowerCase().includes("ateş") ||
+        product.category?.toLowerCase().includes("ateş") ||
+        product.name?.toLowerCase().includes("metal")
+    );
 
   const cleanDescription =
     product.description?.replace(/<[^>]*>?/gm, "").slice(0, 160) ||
-    `${product.name} - ${isWood ? "Premium masif ahşap ve üst düzey işçilikle" : isMetal ? "Hassas metal işçiliği ve üst düzey zanaatle" : "Özel tasarım ve üst düzey işçilikle"} üretilen LUMERA koleksiyonu.`;
+    `${product.name} - ${
+      isWood
+        ? "Premium masif ahşap ve üst düzey işçilikle"
+        : isMetal
+        ? "Hassas metal işçiliği ve üst düzey zanaatle"
+        : "Özel tasarım ve üst düzey işçilikle"
+    } üretilen LUMERA koleksiyonu.`;
 
   const namedImagePath = getProductImageUrl(product.image, product.name, 1);
   const imageUrl = namedImagePath.startsWith("http")
@@ -79,7 +104,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${siteUrl}/product/${product.id}`;
 
   return {
-    title: `${product.name} - ${isMetal ? "Hassas Metal İşçiliği" : "Masif Ahşap Tasarım"}`,
+    title: `${product.name} - ${
+      isMetal ? "Hassas Metal İşçiliği" : "Masif Ahşap Tasarım"
+    }`,
     description: cleanDescription,
     keywords: [
       product.name,
@@ -120,15 +147,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { id } = await params;
-  const productId = Number(id);
 
-  if (isNaN(productId)) {
+  const initialProduct = await findProductByIdOrSlug(id);
+  if (!initialProduct) {
     notFound();
   }
 
+  const productId = initialProduct.id;
   await syncDefaultReviewsToDatabase(productId);
 
-  // Fetch product from DB with images
   const product = await prisma.product.findUnique({
     where: {
       id: productId,

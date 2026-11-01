@@ -243,6 +243,26 @@ export default async function AdminPage() {
             </Link>
           </div>
 
+          {/* Bilgilendirme Yazıları & Rehber Kartı */}
+          <div className="relative rounded-2xl border border-[#c8a165]/40 bg-gradient-to-br from-[#1d222c] to-[#171b23] p-8 shadow-xl flex flex-col justify-between">
+            <div>
+              <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+                <span>📖 Bilgilendirme Yazıları</span>
+              </h2>
+              <p className="mt-2 text-zinc-400 text-sm">
+                Soldaki seçenekler menüsünde yer alan bilgilendirme, bakım rehberi ve kullanım yazılarını yazın veya düzenleyin.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <Link
+                href="/admin/articles"
+                className="rounded-full bg-[#c8a165] px-6 py-3 font-bold text-black hover:bg-[#e5c184] transition"
+              >
+                Yazıları Yönet / Yeni Yazı →
+              </Link>
+            </div>
+          </div>
+
           <div className="rounded-2xl border border-[#c8a165]/30 bg-[#1d222c] p-8">
             <h2 className="text-2xl font-bold text-[#c8a165]">
               Site Ayarları & Yazılar
