@@ -5,6 +5,8 @@ import BrandStory from "@/components/BrandStory";
 import ProductList from "@/components/ProductList";
 import Advantages from "@/components/Advantages";
 import Footer from "@/components/Footer";
+import CatalogDownloadButton from "@/components/CatalogDownloadButton";
+import { getSiteSettings } from "@/lib/services/settingsService";
 import { getSiteUrl, SITE_NAME, SITE_DEFAULT_DESCRIPTION } from "@/lib/seo";
 
 const siteUrl = getSiteUrl();
@@ -26,12 +28,21 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
+  const settings = await getSiteSettings();
+  const catalogButtonText =
+    settings.catalogButtonText ||
+    "2027 otel ve plaj dış mekan trendleri katologumuzu indirin";
+
   return (
     <div className="min-h-screen bg-transparent text-[#f7f3eb] flex flex-col justify-between">
       <HeaderWrapper />
       <main className="flex-1 pt-6">
         <Categories />
         <ProductList />
+        <CatalogDownloadButton
+          variant="section"
+          buttonText={catalogButtonText}
+        />
         <BrandStory />
         <Advantages />
       </main>

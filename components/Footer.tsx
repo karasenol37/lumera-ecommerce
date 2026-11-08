@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/services/settingsService";
+import CatalogDownloadButton from "./CatalogDownloadButton";
 
 export default async function Footer() {
   const settings = await getSiteSettings();
@@ -10,10 +11,19 @@ export default async function Footer() {
   const contactEmail = settings.contactEmail || "lumeratasarim@gmail.com";
   const contactAddress =
     settings.companyFullAddress || settings.contactAddress || "Tosya Organize Sanayi Bölgesi, Kastamonu";
+  const catalogButtonText =
+    settings.catalogButtonText ||
+    "2027 otel ve plaj dış mekan trendleri katologumuzu indirin";
 
   return (
     <footer className="relative bg-[#06070a] border-t border-white/10 text-zinc-400 font-light pb-24 md:pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-20">
+        {/* Alt Katalog İndirme Alanı */}
+        <CatalogDownloadButton
+          variant="footer"
+          buttonText={catalogButtonText}
+        />
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
           {/* Brand Info */}
           <div className="space-y-3 sm:space-y-4 col-span-1 sm:col-span-2 lg:col-span-1">

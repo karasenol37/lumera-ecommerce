@@ -492,23 +492,53 @@ export default function EditProductPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Malzeme / Materyal Tercihi
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#e5c184]">
+                  🪵 Materyal Tercihi (Ürün Özelliklerinde Görünür) *
                 </label>
-                <span className="text-[11px] text-zinc-500">Hazır seçenekler</span>
+                <span className="text-[11px] text-zinc-400">Seçin veya yazın</span>
               </div>
 
               {/* Hızlı Seçim Butonları */}
+              <div className="grid grid-cols-3 gap-2 mb-3">
+                {[
+                  { label: "Masif Ahşap", icon: "🌲" },
+                  { label: "Metal", icon: "⚙️" },
+                  { label: "Metal - Ahşap", icon: "✨" },
+                ].map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({ ...prev, material: item.label }))
+                    }
+                    className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition border cursor-pointer ${
+                      form.material === item.label
+                        ? "bg-[#c8a165] text-black border-[#c8a165] shadow-md"
+                        : "bg-[#121420] text-zinc-200 border-white/15 hover:border-[#c8a165]/50"
+                    }`}
+                  >
+                    <span>{item.icon}</span>
+                    <span>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+
               <div className="flex flex-wrap gap-1.5 mb-2.5">
-                {["Masif Ahşap", "Metal", "Metal + Ahşap", "% 100 1. Sınıf Kestane Ağacı", "Su bazlı Boya"].map((preset) => (
+                {[
+                  "%100 1. Sınıf Kestane Ağacı",
+                  "Fırınlanmış Masif Çam / Ladin",
+                  "Su Bazlı Koruyucu Boya / Vernik",
+                ].map((preset) => (
                   <button
                     key={preset}
                     type="button"
-                    onClick={() => setForm((prev) => ({ ...prev, material: preset }))}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition border cursor-pointer ${
+                    onClick={() =>
+                      setForm((prev) => ({ ...prev, material: preset }))
+                    }
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition border cursor-pointer ${
                       form.material === preset
-                        ? "bg-[#c8a165] text-black border-[#c8a165]"
-                        : "bg-[#121420] text-zinc-300 border-white/10 hover:border-[#c8a165]/50"
+                        ? "bg-[#c8a165]/25 text-[#e5c184] border-[#c8a165]"
+                        : "bg-[#121420] text-zinc-400 border-white/10 hover:border-[#c8a165]/50 hover:text-zinc-200"
                     }`}
                   >
                     {preset}
@@ -521,7 +551,7 @@ export default function EditProductPage() {
                 name="material"
                 value={form.material}
                 onChange={handleChange}
-                placeholder="Örn: Masif Ahşap, Metal, Metal + Ahşap"
+                placeholder="Örn: Masif Ahşap, Metal, Metal - Ahşap"
                 className="w-full rounded-xl border border-white/10 bg-[#090a0f] p-4 text-sm text-white focus:border-[#c8a165] focus:outline-none"
               />
             </div>

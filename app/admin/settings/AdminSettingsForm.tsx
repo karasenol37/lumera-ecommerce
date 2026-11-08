@@ -198,6 +198,35 @@ export default function AdminSettingsForm({
         </div>
       </div>
 
+      {/* 1.5 KATALOG İNDİRME BUTONU AYARLARI */}
+      <div className="rounded-2xl border border-[#c8a165]/40 bg-[#121420]/90 p-8 backdrop-blur-md shadow-2xl">
+        <h2 className="text-xl font-bold text-[#e5c184] mb-2 flex items-center gap-2">
+          <span>🏖️</span> Katalog İndirme Butonu Yönetimi
+        </h2>
+        <p className="text-xs text-zinc-400 mb-6 font-light">
+          Ana sayfada ve sitenin alt kısmında (Footer) yer alan fiyatsız ayrıntılı PDF ürün kataloğu indirme butonunun ismini buradan dilediğiniz zaman değiştirebilirsiniz.
+        </p>
+
+        <div>
+          <label className="block text-xs font-semibold text-zinc-300 mb-2">
+            Katalog İndirme Butonu Metni *
+          </label>
+          <input
+            name="catalogButtonText"
+            value={
+              settings.catalogButtonText ??
+              "2027 otel ve plaj dış mekan trendleri katologumuzu indirin"
+            }
+            onChange={handleChange}
+            placeholder="2027 otel ve plaj dış mekan trendleri katologumuzu indirin"
+            className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm font-bold text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
+          />
+          <p className="mt-1.5 text-[11px] text-zinc-400">
+            Ziyaretçiler bu butona tıkladığında sistemdeki aktif ürünler fiyatsız ve ayrıntılı özellikleriyle doğrudan PDF katalog olarak indirilir.
+          </p>
+        </div>
+      </div>
+
       {/* 2. İLETİŞİM BİLGİLERİ & AÇIK ADRES */}
       <div className="rounded-2xl border border-white/10 bg-[#121420]/80 p-8 backdrop-blur-md shadow-2xl">
         <h2 className="text-xl font-bold text-[#e5c184] mb-2 flex items-center gap-2">

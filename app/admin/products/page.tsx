@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth/admin";
 import DeleteProductButton from "@/components/DeleteProductButton";
 import AdminHeader from "@/components/admin/AdminHeader";
+import CatalogDownloadButton from "@/components/CatalogDownloadButton";
 
 type AdminProduct = {
 
@@ -86,7 +87,11 @@ max-w-7xl
   subtitle="Mevcut ürünleri görün, düzenleyin, stok ve durum bilgilerini güncelleyin"
 />
 
-<div className="mb-6 flex justify-end">
+<div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <div className="flex flex-wrap items-center gap-3">
+    <CatalogDownloadButton variant="admin-pricelist" />
+    <CatalogDownloadButton variant="admin-catalog" />
+  </div>
   <Link
     href="/admin/products/new"
     className="rounded-full bg-[#c8a165] px-6 py-3 font-bold text-black hover:bg-[#b58f54] transition shadow-md"

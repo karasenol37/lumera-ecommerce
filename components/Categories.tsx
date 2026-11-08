@@ -63,14 +63,14 @@ export default async function Categories() {
             href={`/kategori/${encodeURIComponent(category.name)}`}
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#1e242d]/90 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#c8a165]/60 hover:shadow-[0_15px_35px_rgba(200,161,101,0.2)]"
           >
-            {/* Görsel Konteyneri: Çerçeveye tam doldurulan görsel */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#151920]">
+            {/* Görsel Konteyneri: Görsel doğal oranıyla korunur */}
+            <div className="relative aspect-square w-full overflow-hidden bg-[#151920]">
               <Image
                 src={category.image}
                 alt={category.name}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                className="object-fill transition-transform duration-700 ease-out group-hover:scale-105"
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1e242d]/70 via-transparent to-transparent opacity-50" />
 

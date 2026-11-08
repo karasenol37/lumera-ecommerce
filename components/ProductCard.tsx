@@ -70,14 +70,14 @@ export default function ProductCard({
         />
       </div>
 
-      {/* Image Container - Resim çerçeveye tam doldurulur */}
+      {/* Image Container - Yüklenen görselin doğal oranı korunur */}
       <Link href={`/product/${id}`} className="block overflow-hidden">
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#151920]">
+        <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#151920] flex items-center justify-center">
           <img
             src={productImageUrl}
             alt={name}
             title={name}
-            className="h-full w-full object-fill transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
           />
 
           <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#1e242d]/40 to-transparent pointer-events-none" />

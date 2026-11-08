@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/actions/session";
 import AdminHeader from "@/components/admin/AdminHeader";
+import CatalogDownloadButton from "@/components/CatalogDownloadButton";
 
 type LatestOrder = {
   id: number;
@@ -142,6 +143,10 @@ export default async function AdminPage() {
               >
                 + Ürün Ekle
               </Link>
+            </div>
+            <div className="mt-4 pt-4 border-t border-white/10 flex flex-col gap-2">
+              <CatalogDownloadButton variant="admin-pricelist" />
+              <CatalogDownloadButton variant="admin-catalog" />
             </div>
           </div>
 

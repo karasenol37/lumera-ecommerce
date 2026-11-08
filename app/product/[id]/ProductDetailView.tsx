@@ -150,22 +150,12 @@ export default function ProductDetailView({ product }: { product: Product }) {
       (product.material || "").toLowerCase().includes("boya")
   );
 
-  const materialChoices = isVarnishOrPaint
-    ? [product.material || "Su Bazlı Boya"]
-    : ["Masif Ahşap", "Metal", "Metal + Ahşap"];
-
-  const defaultMaterialChoice = (() => {
-    if (isVarnishOrPaint) return product.material || "Su Bazlı Boya";
-    const raw = (product.material || "").toLowerCase();
+  const productMaterial = (() => {
+    if (product.material && product.material.trim()) {
+      return product.material.trim();
+    }
+    if (isVarnishOrPaint) return "Su Bazlı Boya";
     if (
-      raw.includes("metal") &&
-      (raw.includes("ahşap") || raw.includes("ağac"))
-    )
-      return "Metal + Ahşap";
-    if (
-      raw.includes("metal") ||
-      raw.includes("çelik") ||
-      raw.includes("alüminyum") ||
       product.name?.toLowerCase().includes("metal") ||
       product.category?.toLowerCase().includes("ateş")
     ) {
@@ -174,16 +164,17 @@ export default function ProductDetailView({ product }: { product: Product }) {
     return "Masif Ahşap";
   })();
 
-  const [selectedMaterial, setSelectedMaterial] = useState<string>(
-    defaultMaterialChoice
-  );
-
-  const activeIsWood =
-    selectedMaterial.includes("Ahşap") && !selectedMaterial.includes("Metal");
-  const activeIsMetal =
-    selectedMaterial.includes("Metal") && !selectedMaterial.includes("Ahşap");
+  const matLower = productMaterial.toLowerCase();
   const activeIsBoth =
-    selectedMaterial.includes("Metal") && selectedMaterial.includes("Ahşap");
+    matLower.includes("metal") &&
+    (matLower.includes("ahşap") || matLower.includes("ağac"));
+  const activeIsMetal =
+    !activeIsBoth &&
+    (matLower.includes("metal") ||
+      matLower.includes("çelik") ||
+      matLower.includes("alüminyum") ||
+      product.category?.toLowerCase().includes("ateş"));
+  const activeIsWood = !activeIsBoth && !activeIsMetal && !isVarnishOrPaint;
 
   const craftsmanshipBadge = isVarnishOrPaint
     ? "DOĞAL KORUYUCU BOYA"
@@ -193,7 +184,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
     ? "HASSAS METAL İŞÇİLİĞİ"
     : activeIsWood
     ? "MASİF AHŞAP EL İŞÇİLİĞİ"
-    : `${selectedMaterial.toUpperCase()} İŞÇİLİĞİ`;
+    : `${productMaterial.toUpperCase()} İŞÇİLİĞİ`;
 
   function handleAddToCart() {
     if (product.stock <= 0) return;
@@ -207,7 +198,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
         stock: product.stock,
         freeShipping: isFreeShipping,
         shippingFee: shippingFee,
-        selectedMaterial: selectedMaterial,
+        selectedMaterial: productMaterial,
       });
     }
 
@@ -279,7 +270,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
 
   const oldPrice = Math.round(product.price * 1.25);
   const whatsappUrl = `https://wa.me/905358746909?text=${encodeURIComponent(
-    `Merhaba LUMERA, ${product.name} ürünü hakkında (${quantity} adet, Materyal Tercihi: ${selectedMaterial}) WhatsApp ile sipariş vermek ve bilgi almak istiyorum.`
+    `Merhaba LUMERA, ${product.name} ürünü hakkında (${quantity} adet) WhatsApp ile sipariş vermek ve bilgi almak istiyorum.`
   )}`;
 
   const averageRating =
@@ -336,7 +327,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
             onTouchEnd={handleTouchEnd}
           >
             <div
-              className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-[#151920] cursor-zoom-in"
+              className="relative aspect-square sm:aspect-[4/3.4] w-full overflow-hidden bg-[#151920] cursor-zoom-in flex items-center justify-center"
               onClick={() => setIsLightboxOpen(true)}
               title="Büyük boyutta incelemek için tıklayın"
             >
@@ -344,7 +335,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 src={activeImage || "/images/no-image.jpg"}
                 alt={product.name}
                 title={product.name}
-                className="h-full w-full object-fill transition-all duration-500 ease-out"
+                className="h-full w-full object-contain transition-all duration-500 ease-out"
               />
             </div>
 
@@ -604,54 +595,10 @@ export default function ProductDetailView({ product }: { product: Product }) {
             </div>
           </div>
 
-          {/* FİYATIN HEMEN ALTINDA: Sepete Ekle, WhatsApp & Toptan Teklif Butonları */}
+          {/*FİYATIN HEMEN ALTINDA: Sepete Ekle, WhatsApp & Toptan Teklif Butonları */}
           <div className="space-y-3 rounded-3xl border border-[#c8a165]/30 bg-[#1e242d]/90 p-5 backdrop-blur-2xl shadow-xl">
-            {/* Materyal Tercihi */}
-            <div className="space-y-2 pb-2 border-b border-white/10">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-zinc-200 uppercase tracking-wider flex items-center gap-1.5">
-                  <span>🪵</span>
-                  <span>Materyal Tercihi</span>
-                </span>
-                <span className="text-[11px] font-extrabold text-[#e5c184] bg-[#c8a165]/15 border border-[#c8a165]/30 rounded-full px-2.5 py-0.5">
-                  {selectedMaterial}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                {materialChoices.map((mat) => {
-                  const isSelected = selectedMaterial === mat;
-                  const icon =
-                    mat === "Masif Ahşap"
-                      ? "🌲"
-                      : mat === "Metal"
-                      ? "⚙️"
-                      : mat === "Metal + Ahşap"
-                      ? "✨"
-                      : "🎨";
-                  return (
-                    <button
-                      key={mat}
-                      type="button"
-                      onClick={() => setSelectedMaterial(mat)}
-                      className={`relative flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border transition-all duration-200 cursor-pointer ${
-                        isSelected
-                          ? "bg-[#c8a165]/20 border-[#c8a165] text-[#e5c184] shadow-md"
-                          : "bg-[#151920] border-white/10 text-zinc-300 hover:text-white hover:border-white/25"
-                      }`}
-                    >
-                      <span className="text-sm">{icon}</span>
-                      <span className="text-[11px] font-bold leading-tight">
-                        {mat}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* Adet Seçimi & Sepete Ekle Butonu */}
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex items-center gap-3">
               <div className="flex items-center rounded-full border border-white/15 bg-[#151920] p-1 shadow-inner shrink-0">
                 <button
                   type="button"
@@ -809,10 +756,10 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 <dl className="grid grid-cols-2 gap-4">
                   <div className="rounded-xl bg-[#151920] p-3 border border-white/10">
                     <dt className="text-[10px] text-zinc-400 uppercase font-bold">
-                      Tercih Edilen Materyal
+                      Materyal Bilgisi
                     </dt>
                     <dd className="mt-1 font-semibold text-[#e5c184]">
-                      {selectedMaterial}
+                      {productMaterial}
                     </dd>
                   </div>
                   <div className="rounded-xl bg-[#151920] p-3 border border-white/10">
