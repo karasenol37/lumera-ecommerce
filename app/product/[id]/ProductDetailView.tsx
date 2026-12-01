@@ -120,8 +120,14 @@ export default function ProductDetailView({
   const [likes, setLikes] = useState<number>(product.likes || 12);
   const [hasLiked, setHasLiked] = useState<boolean>(false);
 
-  // Reviews state (salt okunur)
+  // Reviews state
   const [reviews, setReviews] = useState<ReviewItem[]>(product.reviews || []);
+  const [reviewName, setReviewName] = useState<string>("");
+  const [reviewComment, setReviewComment] = useState<string>("");
+  const [reviewRating, setReviewRating] = useState<number>(5);
+  const [isSubmittingReview, setIsSubmittingReview] = useState<boolean>(false);
+  const [reviewSuccess, setReviewSuccess] = useState<string>("");
+  const [reviewError, setReviewError] = useState<string>("");
 
   useEffect(() => {
     const likedInStorage = localStorage.getItem(`lumera_like_${product.id}`);
@@ -229,6 +235,46 @@ export default function ProductDetailView({
       await fetch(`/api/products/${product.id}/like`, { method: "POST" });
     } catch {
       // optimistic update
+    }
+  }
+
+  async function handleReviewSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setReviewError("");
+    setReviewSuccess("");
+
+    setIsSubmittingReview(true);
+    try {
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: product.id,
+          name: reviewName,
+          rating: reviewRating,
+          comment: reviewComment,
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setReviews((prev) => [data.review, ...prev]);
+        setReviewSuccess("Yorumunuz başarıyla eklendi! Teşekkür ederiz.");
+        setReviewName("");
+        setReviewComment("");
+        setReviewRating(5);
+      } else {
+        setReviewError(
+          data.error ||
+            "Bu ürüne yorum yapabilmek için ürünü satın almış olmanız gerekmektedir."
+        );
+      }
+    } catch {
+      setReviewError(
+        "Bu ürüne yorum yapabilmek için ürünü satın almış olmanız gerekmektedir."
+      );
+    } finally {
+      setIsSubmittingReview(false);
     }
   }
 
@@ -826,10 +872,11 @@ export default function ProductDetailView({
                   </div>
 
                   {/* Reviews List */}
-                  <div className="space-y-3.5 max-h-80 overflow-y-auto pr-1">
+                  <div className="space-y-3.5 max-h-72 overflow-y-auto pr-1">
                     {reviews.length === 0 ? (
                       <p className="text-[#78716c] italic text-xs">
-                        Bu ürün için henüz değerlendirme bulunmamaktadır.
+                        Bu ürün için henüz yorum yapılmamış. İlk yorumu siz
+                        yazın!
                       </p>
                     ) : (
                       reviews.map((r, i) => (
@@ -852,6 +899,94 @@ export default function ProductDetailView({
                       ))
                     )}
                   </div>
+
+                  {/* Add Review Form */}
+                  <form
+                    onSubmit={handleReviewSubmit}
+                    className="border-t border-[#eee8df] pt-4 space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-bold text-[#181818]">
+                        Yorum Yazın
+                      </h4>
+                      <span className="text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-full px-2.5 py-0.5">
+                        🔒 Doğrulanmış Satın Alım
+                      </span>
+                    </div>
+
+                    <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-start gap-2">
+                      <span className="text-sm shrink-0">⚠️</span>
+                      <span>
+                        <strong>Bilgilendirme:</strong> Bu ürüne yorum
+                        yapabilmek için ürünü{" "}
+                        <strong className="underline">
+                          satın almış olmanız gerekmektedir
+                        </strong>
+                        . Yalnızca ürünü satın alan müşterilerimiz değerlendirme
+                        yapabilir.
+                      </span>
+                    </div>
+
+                    {reviewSuccess && (
+                      <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-xs text-emerald-800">
+                        {reviewSuccess}
+                      </div>
+                    )}
+                    {reviewError && (
+                      <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-semibold text-rose-700 flex items-center gap-2">
+                        <span>🚫</span>
+                        <span>{reviewError}</span>
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] text-[#57534e]">
+                        Puanınız:
+                      </span>
+                      <div className="flex gap-1 text-amber-500 text-lg cursor-pointer">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button
+                            type="button"
+                            key={star}
+                            onClick={() => setReviewRating(star)}
+                            className={`transition hover:scale-125 ${
+                              star <= reviewRating
+                                ? "text-amber-500"
+                                : "text-zinc-300"
+                            }`}
+                          >
+                            ★
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <input
+                      type="text"
+                      placeholder="Adınız Soyadınız"
+                      value={reviewName}
+                      onChange={(e) => setReviewName(e.target.value)}
+                      className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-2.5 text-xs text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] outline-none"
+                    />
+
+                    <textarea
+                      placeholder="Ürün hakkındaki deneyiminiz ve yorumunuz..."
+                      rows={3}
+                      value={reviewComment}
+                      onChange={(e) => setReviewComment(e.target.value)}
+                      className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-2.5 text-xs text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] outline-none"
+                    />
+
+                    <button
+                      type="submit"
+                      disabled={isSubmittingReview}
+                      className="rounded-full bg-[#0e0e0e] px-5 py-2 text-xs font-bold text-[#e5c184] hover:bg-[#1f1f1f] transition disabled:opacity-50 cursor-pointer"
+                    >
+                      {isSubmittingReview
+                        ? "Gönderiliyor..."
+                        : "Yorumu Gönder"}
+                    </button>
+                  </form>
                 </div>
               )}
             </div>
