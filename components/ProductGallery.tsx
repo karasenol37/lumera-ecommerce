@@ -32,25 +32,27 @@ export default function ProductGallery({ mainImage, name, images }: Props) {
 
   return (
     <div>
-      <img
-        src={activeImage || "/images/no-image.jpg"}
-        alt={name}
-        title={name}
-        className="h-[500px] w-full rounded-xl object-fill"
-      />
+      <div className="h-[500px] w-full rounded-xl bg-[#1a1714] border border-white/10 p-4 flex items-center justify-center overflow-hidden">
+        <img
+          src={activeImage || "/images/no-image.jpg"}
+          alt={name}
+          title={name}
+          className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg"
+        />
+      </div>
 
       <div className="mt-5 grid grid-cols-4 gap-4">
         {allImages.map((img) => (
           <button
             key={img.id}
             onClick={() => setActiveImage(img.url)}
-            className="overflow-hidden rounded-lg"
+            className="h-24 w-full overflow-hidden rounded-lg bg-[#1a1714] border border-white/10 p-1 flex items-center justify-center"
           >
             <img
               src={img.url}
               alt={name}
               title={name}
-              className="h-24 w-full object-fill hover:opacity-80 transition"
+              className="max-h-full max-w-full w-auto h-auto object-contain hover:opacity-80 transition"
             />
           </button>
         ))}

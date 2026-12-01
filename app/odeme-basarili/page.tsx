@@ -2,6 +2,8 @@ import Link from "next/link";
 import HeaderWrapper from "@/components/HeaderWrapper";
 import Footer from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
+import { getSiteSettings } from "@/lib/services/settingsService";
+import { getWhatsAppLink } from "@/lib/utils/whatsapp";
 
 type PageProps = {
   searchParams: Promise<{
@@ -12,6 +14,11 @@ type PageProps = {
 export default async function OdemeBasariliPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const orderNumber = params.order;
+  const settings = await getSiteSettings();
+  const whatsappUrl = getWhatsAppLink(
+    settings,
+    "Merhaba, siparişim hakkında bilgi almak istiyorum."
+  );
 
   let order = null;
   if (orderNumber) {
@@ -89,7 +96,7 @@ export default async function OdemeBasariliPage({ searchParams }: PageProps) {
             </Link>
 
             <a
-              href="https://wa.me/905358746909?text=Merhaba,%20siparişim%20hakkında%20bilgi%20almak%20istiyorum."
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto rounded-full bg-[#25D366]/20 border border-[#25D366]/40 px-6 py-3.5 text-xs sm:text-sm font-bold text-[#25D366] hover:bg-[#25D366] hover:text-black transition flex items-center justify-center gap-2"

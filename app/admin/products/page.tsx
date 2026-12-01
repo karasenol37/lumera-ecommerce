@@ -23,6 +23,8 @@ type AdminProduct = {
 
   category?:string | null;
 
+  material?:string | null;
+
   isActive:boolean;
 
 };
@@ -143,6 +145,11 @@ border-[#333]
 
 
 <th>
+Materyal
+</th>
+
+
+<th>
 Fiyat
 </th>
 
@@ -209,10 +216,13 @@ border-[#333]
 </td>
 
 
+<td>
 
+<span className="inline-block rounded-full border border-[#c8a165]/35 bg-[#c8a165]/10 px-3 py-1 text-xs font-semibold text-[#e5c184]">
+{product.material || "Masif Ahşap"}
+</span>
 
-
-
+</td>
 
 
 <td>

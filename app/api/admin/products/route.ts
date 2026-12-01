@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/actions/session";
 import { put } from "@vercel/blob";
@@ -143,6 +144,12 @@ export async function POST(request: Request) {
       },
     },
   });
+
+  try {
+    revalidatePath("/", "layout");
+  } catch {
+    // ignore revalidation errors
+  }
 
   return NextResponse.json({
     success: true,

@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { calculateShipping } from "@/lib/utils/shipping";
 import { getProductImageUrl } from "@/lib/utils/productImage";
+import { getWhatsAppLink } from "@/lib/utils/whatsapp";
 
 export default function CartPage() {
+  const { contactPhone } = useSiteSettings();
   const {
     cart,
     removeFromCart,
@@ -85,7 +88,7 @@ export default function CartPage() {
                       src={getProductImageUrl(item.image, item.name, 1)}
                       alt={item.name}
                       title={item.name}
-                      className="h-20 w-20 sm:h-32 sm:w-32 rounded-xl object-cover border border-white/10 shrink-0"
+                      className="h-20 w-20 sm:h-32 sm:w-32 rounded-xl object-contain bg-[#1a1714] p-1 border border-white/10 shrink-0"
                     />
 
                     <div className="flex flex-1 flex-col justify-between w-full min-w-0">
@@ -204,7 +207,8 @@ export default function CartPage() {
               {/* WhatsApp Direct Order Button */}
               <div className="mt-8 space-y-3">
                 <a
-                  href={`https://wa.me/905358746909?text=${encodeURIComponent(
+                  href={getWhatsAppLink(
+                    contactPhone,
                     `Merhaba LUMERA, sepetimdeki şu ürünleri sipariş vermek istiyorum:\n\n` +
                       cart
                         .map(
@@ -217,7 +221,7 @@ export default function CartPage() {
                       `\n\nKargo: ${
                         cargo === 0 ? "Ücretsiz" : `₺${cargo}`
                       }\n*Genel Toplam: ₺${grandTotal.toLocaleString("tr-TR")}*`
-                  )}`}
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full rounded-full bg-[#25D366] py-4 text-center text-xs sm:text-sm font-extrabold text-black shadow-xl hover:bg-[#20bd5a] hover:scale-[1.02] transition"

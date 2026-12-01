@@ -6,6 +6,11 @@ import { useCart } from "@/context/CartContext";
 import { useFavorite } from "@/context/FavoriteContext";
 import { logout } from "@/lib/actions/session";
 import { useRouter, usePathname } from "next/navigation";
+import {
+  getWhatsAppLink,
+  resolveContactEmail,
+  resolveContactPhone,
+} from "@/lib/utils/whatsapp";
 
 type User = {
   id: number;
@@ -68,19 +73,28 @@ export default function HeaderClient({
     router.refresh();
   }
 
-  const topBannerText =
+  const contactPhone = resolveContactPhone(settings);
+  const contactEmail = resolveContactEmail(settings);
+  const rawTopBannerText =
     settings?.topBannerText || "✨ Doğal Masif Ahşap & El İşçiliği Özel Tasarım Koleksiyonlar";
+  const topBannerText = rawTopBannerText.includes("0535 874 69 09")
+    ? rawTopBannerText.replace(/0535\s*874\s*69\s*09/g, contactPhone)
+    : rawTopBannerText;
   const announcementBadge =
     settings?.announcementBadge || "LUMERA LUXURY COLLECTION";
-  const contactPhone = settings?.contactPhone || "0535 874 69 09";
   const brandTagline =
     settings?.brandTagline || "Gölgede Zarafet, Dinlenmede Ayrıcalık";
+  const whatsappDirectUrl = getWhatsAppLink(contactPhone);
+  const whatsappOrderUrl = getWhatsAppLink(
+    contactPhone,
+    "Merhaba, sipariş vermek istiyorum."
+  );
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full backdrop-blur-2xl bg-[#090a0f]/90 border-b border-white/10 shadow-2xl transition-all">
+      <header className="sticky top-0 z-50 w-full backdrop-blur-2xl bg-[#141210]/92 border-b border-[#c8a165]/15 shadow-2xl transition-all">
         {/* Top Announcement Bar */}
-        <div className="bg-gradient-to-r from-[#0a0b10] via-[#151724] to-[#0a0b10] border-b border-white/5 py-1.5 sm:py-2 px-3 sm:px-6">
+        <div className="bg-gradient-to-r from-[#12100e] via-[#1e1a15] to-[#12100e] border-b border-[#c8a165]/15 py-1.5 sm:py-2 px-3 sm:px-6">
           <div className="mx-auto flex max-w-7xl items-center justify-between text-[11px] sm:text-xs font-medium tracking-wider text-zinc-400">
             <div className="flex items-center gap-2 overflow-hidden truncate">
               <span className="inline-block h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#c8a165] animate-pulse shrink-0"></span>
@@ -92,7 +106,7 @@ export default function HeaderClient({
               </span>
               <span className="text-zinc-700">|</span>
               <a
-                href="https://wa.me/905358746909"
+                href={whatsappDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-zinc-300 hover:text-[#25D366] transition flex items-center gap-1.5 text-xs font-medium"
@@ -381,7 +395,7 @@ export default function HeaderClient({
           />
 
           {/* Drawer Content */}
-          <div className="fixed inset-y-0 left-0 w-[85%] max-w-[360px] bg-[#0c0e17] border-r border-white/10 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto z-50">
+          <div className="fixed inset-y-0 left-0 w-[85%] max-w-[360px] bg-[#141210] border-r border-[#c8a165]/15 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto z-50">
             <div>
               {/* Drawer Header */}
               <div className="flex items-center justify-between pb-5 border-b border-white/10">
@@ -557,7 +571,7 @@ export default function HeaderClient({
 
               <div className="pt-3 space-y-2">
                 <a
-                  href="https://wa.me/905358746909?text=Merhaba,%20sipari%C5%9F%20vermek%20istiyorum."
+                  href={whatsappOrderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#25D366] text-black font-extrabold text-xs shadow-lg hover:bg-[#20bd5a] transition"
@@ -572,8 +586,8 @@ export default function HeaderClient({
                     <strong className="text-[#e5c184]">{contactPhone}</strong>
                   </p>
                   <p>
-                    <a href="mailto:lumeratasarim@gmail.com" className="text-zinc-400 hover:text-[#c8a165]">
-                      lumeratasarim@gmail.com
+                    <a href={`mailto:${contactEmail}`} className="text-zinc-400 hover:text-[#c8a165]">
+                      {contactEmail}
                     </a>
                   </p>
                 </div>
@@ -584,7 +598,7 @@ export default function HeaderClient({
       )}
 
       {/* Sticky Mobile Bottom Navigation Bar (Visible only on mobile devices) */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#090a0f]/95 backdrop-blur-2xl border-t border-white/10 safe-bottom shadow-[0_-10px_25px_rgba(0,0,0,0.6)]">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#141210]/95 backdrop-blur-2xl border-t border-[#c8a165]/15 safe-bottom shadow-[0_-10px_25px_rgba(0,0,0,0.6)]">
         <div className="grid grid-cols-5 items-center justify-around py-2 px-1 text-center">
           {/* Home */}
           <Link

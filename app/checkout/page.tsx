@@ -2,12 +2,15 @@
 
 import PaymentButton from "@/components/PaymentButton";
 import { useCart } from "@/context/CartContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { useState } from "react";
 import Link from "next/link";
 import { calculateShipping } from "@/lib/utils/shipping";
+import { getTelLink, getWhatsAppLink } from "@/lib/utils/whatsapp";
 
 export default function CheckoutPage() {
   const { cart } = useCart();
+  const { contactPhone, contactEmail } = useSiteSettings();
 
   const [form, setForm] = useState({
     fullName: "",
@@ -182,7 +185,8 @@ export default function CheckoutPage() {
               <a
                 href={
                   form.fullName && form.phone
-                    ? `https://wa.me/905358746909?text=${encodeURIComponent(
+                    ? getWhatsAppLink(
+                        contactPhone,
                         `*LUMERA DIŞ MEKAN SİPARİŞİ*\n\n` +
                           `*Müşteri Bilgileri:*\n` +
                           `• Ad Soyad: ${form.fullName}\n` +
@@ -201,7 +205,7 @@ export default function CheckoutPage() {
                             .join("\n") +
                           `\n\n*Kargo:* ${cargo === 0 ? "Ücretsiz" : `₺${cargo}`}` +
                           `\n*Toplam Tutar: ₺${grandTotal.toLocaleString("tr-TR")}*`
-                      )}`
+                      )
                     : "#"
                 }
                 onClick={(e) => {
@@ -221,19 +225,19 @@ export default function CheckoutPage() {
               {/* Direct Call / Contact alternative */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-zinc-400">
                 <a
-                  href="tel:05358746909"
+                  href={getTelLink(contactPhone)}
                   className="flex items-center gap-1.5 hover:text-[#e5c184] transition"
                 >
                   <span>📞 Telefonla Sipariş:</span>
-                  <strong className="text-white">0535 874 69 09</strong>
+                  <strong className="text-white">{contactPhone}</strong>
                 </a>
                 <span className="hidden sm:inline text-zinc-700">•</span>
                 <a
-                  href={`mailto:lumeratasarim@gmail.com?subject=Lumera Sipariş Talebi - ${encodeURIComponent(form.fullName || "Müşteri")}`}
+                  href={`mailto:${contactEmail}?subject=Lumera Sipariş Talebi - ${encodeURIComponent(form.fullName || "Müşteri")}`}
                   className="flex items-center gap-1.5 hover:text-[#c8a165] transition"
                 >
                   <span>✉️ E-posta:</span>
-                  <span>lumeratasarim@gmail.com</span>
+                  <span>{contactEmail}</span>
                 </a>
               </div>
             </div>

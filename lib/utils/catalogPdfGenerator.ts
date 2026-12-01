@@ -66,6 +66,20 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
+function truncateTextToWidth(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number
+): string {
+  if (!text) return "";
+  if (ctx.measureText(text).width <= maxWidth) return text;
+  let cut = text;
+  while (cut.length > 1 && ctx.measureText(`${cut}...`).width > maxWidth) {
+    cut = cut.slice(0, -1);
+  }
+  return `${cut.trimEnd()}...`;
+}
+
 function drawImageContain(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement | null,
@@ -77,12 +91,12 @@ function drawImageContain(
 ) {
   ctx.save();
   drawRoundedRect(ctx, x, y, boxW, boxH, radius);
-  ctx.fillStyle = "#141820";
+  ctx.fillStyle = "#181512";
   ctx.fill();
   ctx.clip();
 
   if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
-    const pad = 8;
+    const pad = 10;
     const availW = boxW - pad * 2;
     const availH = boxH - pad * 2;
     const scale = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
@@ -175,14 +189,14 @@ function drawPageHeader(
   totalPages: number
 ) {
   // Background
-  ctx.fillStyle = "#0d1017";
+  ctx.fillStyle = "#151210";
   ctx.fillRect(0, 0, PAGE_W, PAGE_H);
 
   // Header Banner
   const grad = ctx.createLinearGradient(0, 0, PAGE_W, 175);
-  grad.addColorStop(0, "#141822");
-  grad.addColorStop(0.5, "#1d2331");
-  grad.addColorStop(1, "#141822");
+  grad.addColorStop(0, "#12100e");
+  grad.addColorStop(0.5, "#211c16");
+  grad.addColorStop(1, "#12100e");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, PAGE_W, 175);
 
@@ -233,7 +247,7 @@ function drawPageHeader(
 
 function drawPageFooter(ctx: CanvasRenderingContext2D, meta: CatalogMeta) {
   const y = PAGE_H - 72;
-  ctx.fillStyle = "#141822";
+  ctx.fillStyle = "#12100e";
   ctx.fillRect(0, y, PAGE_W, 72);
 
   ctx.fillStyle = "rgba(200, 161, 101, 0.4)";
@@ -449,9 +463,9 @@ export async function generateAndDownloadCatalogPdf(options: {
         // Card Box
         ctx.save();
         drawRoundedRect(ctx, x, y, w, cardH, 20);
-        ctx.fillStyle = "#161b24";
+        ctx.fillStyle = "#1e1a16";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+        ctx.strokeStyle = "rgba(200, 161, 101, 0.25)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.restore();
@@ -506,7 +520,7 @@ export async function generateAndDownloadCatalogPdf(options: {
 
         const specsY = y + 74 + nameLines.length * 27 + 10;
 
-        // Specs Pills (Materyal, Ölçüler, Kargo)
+        // Specs Pills (Materyal, Ölçüler, Kargo) — güvenli genişlik kırpma ile çakışma önlenir
         const matText = prod.material || "Masif Ahşap";
         const dimText = prod.dimensions || "Standart Lüks Ölçü";
         const shipText =
@@ -514,25 +528,36 @@ export async function generateAndDownloadCatalogPdf(options: {
             ? "Ücretsiz Kargo"
             : `Kargo: ₺${prod.shippingFee}`;
 
-        ctx.fillStyle = "#1f2633";
+        ctx.fillStyle = "#26211b";
         drawRoundedRect(ctx, contentX, specsY, contentW, 44, 10);
         ctx.fill();
 
         ctx.fillStyle = "#e5c184";
-        ctx.font = "bold 14px sans-serif";
-        ctx.fillText(`Materyal: `, contentX + 14, specsY + 27);
+        ctx.font = "bold 13.5px sans-serif";
+        ctx.fillText("Materyal: ", contentX + 14, specsY + 27);
         const matLabelW = ctx.measureText("Materyal: ").width;
         ctx.fillStyle = "#ffffff";
-        ctx.font = "500 14px sans-serif";
-        ctx.fillText(matText, contentX + 14 + matLabelW, specsY + 27);
+        ctx.font = "500 13.5px sans-serif";
+        const maxMatW = 245 - matLabelW;
+        ctx.fillText(
+          truncateTextToWidth(ctx, matText, Math.max(80, maxMatW)),
+          contentX + 14 + matLabelW,
+          specsY + 27
+        );
 
+        const dimStartX = contentX + 275;
         ctx.fillStyle = "#e5c184";
-        ctx.font = "bold 14px sans-serif";
-        ctx.fillText(`Ölçüler: `, contentX + 300, specsY + 27);
-        const dimLabelW = ctx.measureText("Ölçüler: ").width;
+        ctx.font = "bold 13.5px sans-serif";
+        ctx.fillText("Ölçü: ", dimStartX, specsY + 27);
+        const dimLabelW = ctx.measureText("Ölçü: ").width;
         ctx.fillStyle = "#ffffff";
-        ctx.font = "500 14px sans-serif";
-        ctx.fillText(dimText, contentX + 300 + dimLabelW, specsY + 27);
+        ctx.font = "500 13.5px sans-serif";
+        const maxDimW = contentW - 275 - dimLabelW - 145;
+        ctx.fillText(
+          truncateTextToWidth(ctx, dimText, Math.max(80, maxDimW)),
+          dimStartX + dimLabelW,
+          specsY + 27
+        );
 
         ctx.textAlign = "right";
         ctx.fillStyle = "#34d399";
@@ -574,7 +599,7 @@ export async function generateAndDownloadCatalogPdf(options: {
         // Luxury Card Container
         ctx.save();
         drawRoundedRect(ctx, x, y, w, cardH, 24);
-        ctx.fillStyle = "#151a24";
+        ctx.fillStyle = "#1e1a16";
         ctx.fill();
         ctx.strokeStyle = "rgba(200, 161, 101, 0.35)";
         ctx.lineWidth = 2;
@@ -610,29 +635,39 @@ export async function generateAndDownloadCatalogPdf(options: {
         const specsBoxY = y + 96 + titleLines.length * 32 + 12;
 
         // Material & Dimensions Box
-        ctx.fillStyle = "#1c2230";
+        ctx.fillStyle = "#26211b";
         drawRoundedRect(ctx, contentX, specsBoxY, contentW, 82, 14);
         ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+        ctx.strokeStyle = "rgba(200, 161, 101, 0.18)";
         ctx.lineWidth = 1;
         ctx.stroke();
 
         const matValue = prod.material || "Masif Ahşap";
         const dimValue = prod.dimensions || "Standart Lüks Ölçü";
+        const halfColW = Math.floor((contentW - 48) / 2);
 
         ctx.fillStyle = "#c8a165";
         ctx.font = "bold 12px sans-serif";
         ctx.fillText("MATERYAL BİLGİSİ", contentX + 18, specsBoxY + 26);
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 16px sans-serif";
-        ctx.fillText(matValue, contentX + 18, specsBoxY + 52);
+        ctx.font = "bold 15.5px sans-serif";
+        ctx.fillText(
+          truncateTextToWidth(ctx, matValue, halfColW),
+          contentX + 18,
+          specsBoxY + 52
+        );
 
+        const rightColX = contentX + 26 + halfColW;
         ctx.fillStyle = "#c8a165";
         ctx.font = "bold 12px sans-serif";
-        ctx.fillText("ÜRÜN ÖLÇÜLERİ", contentX + 320, specsBoxY + 26);
+        ctx.fillText("ÜRÜN ÖLÇÜLERİ", rightColX, specsBoxY + 26);
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 16px sans-serif";
-        ctx.fillText(dimValue, contentX + 320, specsBoxY + 52);
+        ctx.font = "bold 15.5px sans-serif";
+        ctx.fillText(
+          truncateTextToWidth(ctx, dimValue, halfColW),
+          rightColX,
+          specsBoxY + 52
+        );
 
         // Detailed Features Heading
         const descHeaderY = specsBoxY + 114;

@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 import { put } from "@vercel/blob";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
@@ -107,6 +108,12 @@ export async function createProduct(formData: FormData) {
           productId: product.id,
         })),
       });
+    }
+
+    try {
+      revalidatePath("/", "layout");
+    } catch {
+      // ignore revalidation errors
     }
 
     return { success: true, product };

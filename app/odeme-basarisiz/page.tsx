@@ -1,8 +1,16 @@
 import Link from "next/link";
 import HeaderWrapper from "@/components/HeaderWrapper";
 import Footer from "@/components/Footer";
+import { getSiteSettings } from "@/lib/services/settingsService";
+import { getWhatsAppLink } from "@/lib/utils/whatsapp";
 
-export default function OdemeBasarisizPage() {
+export default async function OdemeBasarisizPage() {
+  const settings = await getSiteSettings();
+  const whatsappUrl = getWhatsAppLink(
+    settings,
+    "Merhaba, ödemede sorun yaşadım, yardımcı olur musunuz?"
+  );
+
   return (
     <div className="min-h-screen bg-[#090a0f] text-[#f5efe6] flex flex-col justify-between">
       <HeaderWrapper />
@@ -34,7 +42,7 @@ export default function OdemeBasarisizPage() {
             </Link>
 
             <a
-              href="https://wa.me/905358746909?text=Merhaba,%20ödemede%20sorun%20yaşadım,%20yardımcı%20olur%20musunuz?"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto rounded-full bg-[#25D366]/20 border border-[#25D366]/40 px-6 py-3.5 text-xs sm:text-sm font-bold text-[#25D366] hover:bg-[#25D366] hover:text-black transition flex items-center justify-center gap-2"

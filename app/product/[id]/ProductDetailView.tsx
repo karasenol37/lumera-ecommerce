@@ -4,8 +4,10 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { useFavorite } from "@/context/FavoriteContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { formatProductDescription } from "@/lib/utils/formatDescription";
 import { getProductImageUrl } from "@/lib/utils/productImage";
+import { getWhatsAppLink } from "@/lib/utils/whatsapp";
 import WholesaleQuoteModal from "@/components/WholesaleQuoteModal";
 
 type ProductImage = {
@@ -39,9 +41,17 @@ type Product = {
   reviews?: ReviewItem[];
 };
 
-export default function ProductDetailView({ product }: { product: Product }) {
+export default function ProductDetailView({
+  product,
+  contactPhone: contactPhoneProp,
+}: {
+  product: Product;
+  contactPhone?: string;
+}) {
   const { addToCart } = useCart();
   const { isFavorite, toggleFavorite } = useFavorite();
+  const { contactPhone: contextPhone } = useSiteSettings();
+  const activePhone = contactPhoneProp || contextPhone;
 
   // Gallery array (ürün ismi ile adlandırılmış görsel URL'leri)
   const rawImages = [
@@ -269,9 +279,10 @@ export default function ProductDetailView({ product }: { product: Product }) {
   }
 
   const oldPrice = Math.round(product.price * 1.25);
-  const whatsappUrl = `https://wa.me/905358746909?text=${encodeURIComponent(
+  const whatsappUrl = getWhatsAppLink(
+    activePhone,
     `Merhaba LUMERA, ${product.name} ürünü hakkında (${quantity} adet) WhatsApp ile sipariş vermek ve bilgi almak istiyorum.`
-  )}`;
+  );
 
   const averageRating =
     reviews.length > 0
@@ -319,15 +330,15 @@ export default function ProductDetailView({ product }: { product: Product }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Column: Image Gallery (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
-          {/* Large Main Display - Resim çerçeveye tam doldurulur */}
+          {/* Large Main Display - Görselin doğal en-boy oranı korunur */}
           <div
-            className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#1e242d]/90 backdrop-blur-2xl shadow-2xl group select-none"
+            className="relative overflow-hidden rounded-3xl border border-[#c8a165]/20 bg-[#1e1b17]/90 backdrop-blur-2xl shadow-2xl group select-none"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
           >
             <div
-              className="relative aspect-square sm:aspect-[4/3.4] w-full overflow-hidden bg-[#151920] cursor-zoom-in flex items-center justify-center"
+              className="relative aspect-[4/3] sm:aspect-[4/3.2] w-full overflow-hidden bg-[radial-gradient(circle_at_center,rgba(255,248,235,0.05)_0%,rgba(22,19,16,0.95)_85%)] p-3 sm:p-6 cursor-zoom-in flex items-center justify-center"
               onClick={() => setIsLightboxOpen(true)}
               title="Büyük boyutta incelemek için tıklayın"
             >
@@ -335,7 +346,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 src={activeImage || "/images/no-image.jpg"}
                 alt={product.name}
                 title={product.name}
-                className="h-full w-full object-contain transition-all duration-500 ease-out"
+                className="max-h-full max-w-full w-auto h-auto object-contain rounded-xl transition-all duration-500 ease-out"
               />
             </div>
 
@@ -489,7 +500,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
             )}
           </div>
 
-          {/* Küçük Resimler (Thumbnails) - Resim çerçeveye tam doldurulur */}
+          {/* Küçük Resimler (Thumbnails) - Doğal en-boy oranı korunur */}
           {allImages.length > 1 && (
             <div className="flex items-center gap-3 sm:gap-3.5 overflow-x-auto py-2 px-1 scrollbar-none">
               {allImages.map((img, idx) => (
@@ -497,7 +508,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`relative h-20 w-28 shrink-0 overflow-hidden rounded-2xl border bg-[#151920] transition-all cursor-pointer ${
+                  className={`relative h-20 w-24 sm:h-22 sm:w-28 shrink-0 overflow-hidden rounded-2xl border bg-[#1a1714] p-1.5 flex items-center justify-center transition-all cursor-pointer ${
                     activeImageIndex === idx
                       ? "border-[#c8a165] ring-2 ring-[#c8a165]/50 shadow-lg"
                       : "border-white/15 opacity-75 hover:opacity-100"
@@ -509,7 +520,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                       idx === 0 ? product.name : `${product.name} - ${idx + 1}`
                     }
                     title={product.name}
-                    className="h-full w-full object-fill"
+                    className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg"
                   />
                 </button>
               ))}
@@ -687,6 +698,26 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 →
               </span>
             </a>
+          </div>
+
+          {/* Öne Çıkan Temel Özellikler (Materyal & Ölçü Özeti) */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-[#c8a165]/25 bg-[#1e1b17]/90 px-4 py-3 backdrop-blur-xl">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                Materyal Bilgisi
+              </span>
+              <span className="mt-1 block text-xs sm:text-sm font-extrabold text-[#e5c184]">
+                {productMaterial}
+              </span>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#1e1b17]/90 px-4 py-3 backdrop-blur-xl">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                Ölçüler
+              </span>
+              <span className="mt-1 block text-xs sm:text-sm font-bold text-white truncate">
+                {product.dimensions || "Standart Lüks Ölçü"}
+              </span>
+            </div>
           </div>
 
           {/* Tab Navigation: Description / Specifications / Shipping / Reviews */}
@@ -1111,7 +1142,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                     key={idx}
                     type="button"
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border transition-all cursor-pointer ${
+                    className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border bg-[#1a1714] p-1 flex items-center justify-center transition-all cursor-pointer ${
                       activeImageIndex === idx
                         ? "border-[#c8a165] ring-2 ring-[#c8a165]"
                         : "border-white/20 opacity-60 hover:opacity-100"
@@ -1123,7 +1154,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                         idx === 0 ? product.name : `${product.name} - ${idx + 1}`
                       }
                       title={product.name}
-                      className="h-full w-full object-fill"
+                      className="max-h-full max-w-full w-auto h-auto object-contain rounded"
                     />
                   </button>
                 ))}

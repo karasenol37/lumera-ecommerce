@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import HeaderWrapper from "@/components/HeaderWrapper";
 import Footer from "@/components/Footer";
 import { getSiteSettings } from "@/lib/services/settingsService";
+import {
+  getTelLink,
+  getWhatsAppLink,
+  resolveContactEmail,
+  resolveContactPhone,
+} from "@/lib/utils/whatsapp";
 import ContactForm from "./ContactForm";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -12,6 +18,8 @@ import {
 } from "@/lib/seo";
 
 const siteUrl = getSiteUrl();
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "İletişim & WhatsApp Sipariş Hattı",
@@ -34,8 +42,12 @@ export const metadata: Metadata = {
 export default async function ContactPage() {
   const settings = await getSiteSettings();
 
-  const phone = settings.contactPhone || "0535 874 69 09";
-  const email = settings.contactEmail || "lumeratasarim@gmail.com";
+  const phone = resolveContactPhone(settings);
+  const email = resolveContactEmail(settings);
+  const whatsappUrl = getWhatsAppLink(
+    settings,
+    "Merhaba, ürünler ve sipariş hakkında bilgi almak istiyorum."
+  );
   const shortAddress = settings.contactAddress || "Kastamonu / Tosya";
   const fullAddress =
     settings.companyFullAddress ||
@@ -85,7 +97,7 @@ export default async function ContactPage() {
                 {phone}
               </p>
               <a
-                href="https://wa.me/905358746909?text=Merhaba,%20ürünler%20ve%20sipariş%20hakkında%20bilgi%20almak%20istiyorum."
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#25D366] text-black font-extrabold text-xs shadow-md hover:bg-[#20bd5a] transition"
@@ -102,7 +114,7 @@ export default async function ContactPage() {
               <h3 className="text-lg font-bold text-white">Telefon İletişim</h3>
               <p className="text-xs text-zinc-400 mt-1">Haftanın her günü 09:00 - 21:00 saatleri arasında aktif.</p>
               <a
-                href={`tel:${phone.replace(/\s+/g, '')}`}
+                href={getTelLink(phone)}
                 className="inline-block text-sm font-semibold text-[#e5c184] mt-3 hover:underline"
               >
                 ☎ {phone}

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { getSessionUser } from "@/lib/actions/session";
@@ -199,6 +200,12 @@ export async function PUT(
     include: { images: true },
   });
 
+  try {
+    revalidatePath("/", "layout");
+  } catch {
+    // ignore revalidation errors
+  }
+
   return NextResponse.json({
     success: true,
     message: "Ürün başarıyla güncellendi",
@@ -244,6 +251,12 @@ export async function DELETE(
     prisma.productImage.deleteMany({ where: { productId } }),
     prisma.product.delete({ where: { id: productId } }),
   ]);
+
+  try {
+    revalidatePath("/", "layout");
+  } catch {
+    // ignore revalidation errors
+  }
 
   return NextResponse.json({ success: true, message: "Ürün veritabanından başarıyla silindi." });
 }

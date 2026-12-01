@@ -34,7 +34,7 @@ export default function ProductCard({
       : 0;
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1e242d]/90 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#c8a165]/50 hover:shadow-[0_10px_30px_rgba(0,0,0,0.35)] hover:shadow-[#c8a165]/10">
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#c8a165]/15 bg-[#1f1c18]/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#c8a165]/55 hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)] hover:shadow-[#c8a165]/10">
       {/* Küçültülmüş Zarif Rozetler (İndirim, Stok, Ücretsiz Kargo) */}
       <div className="absolute left-2 top-2 z-10 flex flex-col items-start gap-1 pointer-events-none">
         {discount > 0 && (
@@ -70,21 +70,21 @@ export default function ProductCard({
         />
       </div>
 
-      {/* Image Container - Yüklenen görselin doğal oranı korunur */}
+      {/* Image Container - Yüklenen görselin orijinal en-boy oranı korunur */}
       <Link href={`/product/${id}`} className="block overflow-hidden">
-        <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#151920] flex items-center justify-center">
+        <div className="relative aspect-square w-full overflow-hidden bg-[radial-gradient(circle_at_center,rgba(255,248,235,0.05)_0%,rgba(22,19,16,0.92)_85%)] p-2.5 sm:p-4 flex items-center justify-center">
           <img
             src={productImageUrl}
             alt={name}
             title={name}
-            className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+            className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
 
-          <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#1e242d]/40 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#1f1c18]/45 to-transparent pointer-events-none" />
 
           {/* Quick View Button (Desktop only hover) */}
           <div className="hidden sm:flex absolute inset-0 items-center justify-center bg-black/35 opacity-0 transition-opacity duration-300 group-hover:opacity-100 backdrop-blur-[2px]">
-            <span className="translate-y-4 rounded-full border border-[#c8a165] bg-[#151920]/90 px-5 py-2 text-xs font-semibold text-[#e5c184] shadow-lg transition-all duration-300 group-hover:translate-y-0 hover:bg-[#c8a165] hover:text-black">
+            <span className="translate-y-4 rounded-full border border-[#c8a165] bg-[#161412]/90 px-5 py-2 text-xs font-semibold text-[#e5c184] shadow-lg transition-all duration-300 group-hover:translate-y-0 hover:bg-[#c8a165] hover:text-black">
               Ürünü İncele →
             </span>
           </div>

@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/services/settingsService";
+import {
+  DEFAULT_CATALOG_BUTTON_TEXT,
+  getWhatsAppLink,
+  resolveContactEmail,
+  resolveContactPhone,
+} from "@/lib/utils/whatsapp";
 import CatalogDownloadButton from "./CatalogDownloadButton";
 
 export default async function Footer() {
@@ -7,16 +13,20 @@ export default async function Footer() {
 
   const brandTagline =
     settings.brandTagline || "Gölgede zarafet, dinlenmede ayrıcalık.";
-  const contactPhone = settings.contactPhone || "0535 874 69 09";
-  const contactEmail = settings.contactEmail || "lumeratasarim@gmail.com";
+  const contactPhone = resolveContactPhone(settings);
+  const contactEmail = resolveContactEmail(settings);
   const contactAddress =
     settings.companyFullAddress || settings.contactAddress || "Tosya Organize Sanayi Bölgesi, Kastamonu";
   const catalogButtonText =
-    settings.catalogButtonText ||
-    "2027 otel ve plaj dış mekan trendleri katologumuzu indirin";
+    settings.catalogButtonText || DEFAULT_CATALOG_BUTTON_TEXT;
+  const whatsappOrderUrl = getWhatsAppLink(
+    settings,
+    "Merhaba, sipariş vermek istiyorum."
+  );
+  const whatsappDirectUrl = getWhatsAppLink(settings);
 
   return (
-    <footer className="relative bg-[#06070a] border-t border-white/10 text-zinc-400 font-light pb-24 md:pb-16">
+    <footer className="relative bg-[#12100e] border-t border-[#c8a165]/15 text-zinc-400 font-light pb-24 md:pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-20">
         {/* Alt Katalog İndirme Alanı */}
         <CatalogDownloadButton
@@ -112,7 +122,7 @@ export default async function Footer() {
             </h3>
             <div className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm">
               <a
-                href="https://wa.me/905358746909?text=Merhaba,%20sipari%C5%9F%20vermek%20istiyorum."
+                href={whatsappOrderUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-[#25D366] transition group"
@@ -136,7 +146,7 @@ export default async function Footer() {
               </p>
               <div className="pt-2 flex flex-wrap gap-2">
                 <a
-                  href="https://wa.me/905358746909"
+                  href={whatsappDirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block text-[11px] sm:text-xs font-bold text-black bg-[#25D366] rounded-full px-3.5 py-1.5 hover:bg-[#20bd5a] transition shadow-md"

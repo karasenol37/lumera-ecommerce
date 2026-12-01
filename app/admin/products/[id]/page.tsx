@@ -578,13 +578,13 @@ export default function EditProductPage() {
             </h4>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
               {(mainImagePreview || currentMainImage) && (
-                <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-white/20 bg-black/40">
+                <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-white/20 bg-[#1a1714] p-1">
                   <Image
                     src={mainImagePreview || currentMainImage!}
                     alt="Ana Ürün Görseli"
                     fill
                     unoptimized
-                    className="object-cover"
+                    className="object-contain p-1"
                   />
                   {mainImagePreview && (
                     <span className="absolute bottom-1 right-1 rounded bg-[#c8a165] text-black text-[10px] font-bold px-1.5 py-0.5">
@@ -624,14 +624,14 @@ export default function EditProductPage() {
                   {existingGallery.map((img) => (
                     <div
                       key={img.id}
-                      className="group relative aspect-square rounded-lg overflow-hidden border border-white/10 bg-black/40"
+                      className="group relative aspect-square rounded-lg overflow-hidden border border-white/10 bg-[#1a1714] p-1"
                     >
                       <Image
                         src={img.url}
                         alt="Galeri Görseli"
                         fill
                         unoptimized
-                        className="object-cover"
+                        className="object-contain p-1"
                       />
                       <button
                         type="button"
@@ -657,14 +657,14 @@ export default function EditProductPage() {
                   {newGalleryPreviews.map((url, idx) => (
                     <div
                       key={idx}
-                      className="group relative aspect-square rounded-lg overflow-hidden border border-[#c8a165]/40 bg-black/40"
+                      className="group relative aspect-square rounded-lg overflow-hidden border border-[#c8a165]/40 bg-[#1a1714] p-1"
                     >
                       <Image
                         src={url}
                         alt="Yeni Görsel"
                         fill
                         unoptimized
-                        className="object-cover"
+                        className="object-contain p-1"
                       />
                       <button
                         type="button"

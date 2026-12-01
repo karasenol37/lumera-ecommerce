@@ -6,6 +6,8 @@ import {
   ADMIN_NOTIFICATION_EMAIL,
   notifyNewQuoteRequest,
 } from "@/lib/notifications";
+import { getSiteSettings } from "@/lib/services/settingsService";
+import { getWhatsAppLink } from "@/lib/utils/whatsapp";
 import { getProductImageUrl } from "@/lib/utils/productImage";
 
 // GET /api/quotes -> Sitedeki aktif ürünleri döndürür (Teklif formunda ürün seçimi için)
@@ -180,12 +182,12 @@ export async function POST(req: NextRequest) {
       .filter(Boolean)
       .join("\n");
 
-    const whatsappUrl = `https://wa.me/905358746909?text=${encodeURIComponent(
-      whatsappMessage
-    )}`;
+    const siteSettings = await getSiteSettings();
+    const whatsappUrl = getWhatsAppLink(siteSettings, whatsappMessage);
+    const targetEmail = siteSettings.contactEmail || ADMIN_NOTIFICATION_EMAIL;
 
     const mailSubject = `Toptan Fiyat Teklifi Talebi - ${companyName.trim()} (${quoteNumber})`;
-    const mailtoUrl = `mailto:${ADMIN_NOTIFICATION_EMAIL}?subject=${encodeURIComponent(
+    const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(
       mailSubject
     )}&body=${encodeURIComponent(whatsappMessage.replace(/\*/g, ""))}`;
 

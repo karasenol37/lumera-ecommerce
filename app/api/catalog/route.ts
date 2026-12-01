@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings } from "@/lib/services/settingsService";
 import { getProductImageUrl } from "@/lib/utils/productImage";
+import {
+  DEFAULT_CATALOG_BUTTON_TEXT,
+  resolveContactEmail,
+  resolveContactPhone,
+} from "@/lib/utils/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +15,7 @@ export async function GET() {
     const [products, settings] = await Promise.all([
       prisma.product.findMany({
         where: { isActive: true },
-        orderBy: { id: "desc" },
+        orderBy: [{ category: "asc" }, { id: "desc" }],
         select: {
           id: true,
           name: true,
@@ -40,10 +45,9 @@ export async function GET() {
       products: formattedProducts,
       settings: {
         catalogButtonText:
-          settings.catalogButtonText ||
-          "2027 otel ve plaj dış mekan trendleri katologumuzu indirin",
-        contactPhone: settings.contactPhone || "0535 874 69 09",
-        contactEmail: settings.contactEmail || "lumeratasarim@gmail.com",
+          settings.catalogButtonText || DEFAULT_CATALOG_BUTTON_TEXT,
+        contactPhone: resolveContactPhone(settings),
+        contactEmail: resolveContactEmail(settings),
         contactAddress:
           settings.companyFullAddress ||
           settings.contactAddress ||

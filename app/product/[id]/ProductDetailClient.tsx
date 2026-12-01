@@ -59,23 +59,27 @@ export default function ProductDetailClient({
     <main className="min-h-screen bg-[#0b0b0b] px-6 py-16 text-white">
       <div className="mx-auto max-w-7xl grid gap-10 md:grid-cols-2">
         <div>
-          <div className="h-[500px] overflow-hidden rounded-xl bg-[#151515]">
+          <div className="h-[500px] overflow-hidden rounded-xl bg-[#1a1714] border border-white/10 p-4 flex items-center justify-center">
             <img
               src={activeImage}
               alt={product.name}
               title={product.name}
-              className="h-full w-full object-fill"
+              className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg"
             />
           </div>
 
           <div className="mt-5 flex gap-3 flex-wrap">
             {gallery.map((img) => (
-              <button key={img.id} onClick={() => setActiveImage(img.url)}>
+              <button
+                key={img.id}
+                onClick={() => setActiveImage(img.url)}
+                className="h-20 w-24 rounded-lg bg-[#1a1714] border border-[#333] p-1 flex items-center justify-center overflow-hidden"
+              >
                 <img
                   src={img.url}
                   alt={product.name}
                   title={product.name}
-                  className="h-20 w-24 rounded-lg object-fill border border-[#333]"
+                  className="max-h-full max-w-full w-auto h-auto object-contain"
                 />
               </button>
             ))}

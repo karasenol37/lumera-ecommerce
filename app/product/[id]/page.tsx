@@ -13,6 +13,8 @@ import {
   SITE_NAME,
 } from "@/lib/seo";
 import { getProductImageUrl } from "@/lib/utils/productImage";
+import { getSiteSettings } from "@/lib/services/settingsService";
+import { resolveContactPhone } from "@/lib/utils/whatsapp";
 import {
   getFallbackReviewsForProduct,
   syncDefaultReviewsToDatabase,
@@ -177,18 +179,21 @@ export default async function ProductPage({ params }: Props) {
     product.reviews = getFallbackReviewsForProduct(productId) as any;
   }
 
-  // Fetch 4 related products
-  const relatedProducts = await prisma.product.findMany({
-    where: {
-      id: {
-        not: productId,
+  const [relatedProducts, siteSettings] = await Promise.all([
+    prisma.product.findMany({
+      where: {
+        id: {
+          not: productId,
+        },
       },
-    },
-    take: 4,
-    orderBy: {
-      id: "desc",
-    },
-  });
+      take: 4,
+      orderBy: {
+        id: "desc",
+      },
+    }),
+    getSiteSettings(),
+  ]);
+  const contactPhone = resolveContactPhone(siteSettings);
 
   const siteUrl = getSiteUrl();
   const productSchema = generateProductSchema(product, siteUrl);
@@ -212,7 +217,7 @@ export default async function ProductPage({ params }: Props) {
       <HeaderWrapper />
 
       <main className="flex-1 mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 w-full">
-        <ProductDetailView product={product} />
+        <ProductDetailView product={product} contactPhone={contactPhone} />
         <RelatedProducts products={relatedProducts} />
       </main>
 

@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+  DEFAULT_CATALOG_BUTTON_TEXT,
+  normalizeWhatsAppNumber,
+} from "@/lib/utils/whatsapp";
 
 export default function AdminSettingsForm({
   initialSettings,
@@ -214,11 +218,10 @@ export default function AdminSettingsForm({
           <input
             name="catalogButtonText"
             value={
-              settings.catalogButtonText ??
-              "2027 otel ve plaj dış mekan trendleri katologumuzu indirin"
+              settings.catalogButtonText ?? DEFAULT_CATALOG_BUTTON_TEXT
             }
             onChange={handleChange}
-            placeholder="2027 otel ve plaj dış mekan trendleri katologumuzu indirin"
+            placeholder={DEFAULT_CATALOG_BUTTON_TEXT}
             className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm font-bold text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
           />
           <p className="mt-1.5 text-[11px] text-zinc-400">
@@ -249,6 +252,13 @@ export default function AdminSettingsForm({
                 placeholder="0535 874 69 09"
                 className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
               />
+              <p className="mt-1.5 text-[11px] text-emerald-400/90">
+                ✓ Tüm sipariş, ürün ve iletişim butonları otomatik olarak{" "}
+                <strong className="font-mono">
+                  wa.me/{normalizeWhatsAppNumber(settings.contactPhone)}
+                </strong>{" "}
+                adresine yönlendirilir.
+              </p>
             </div>
 
             <div>
@@ -327,11 +337,11 @@ export default function AdminSettingsForm({
                 </div>
 
                 {/* Görsel Önizleme */}
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-black/60 border border-white/10">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#1a1714] border border-white/10 p-2 flex items-center justify-center">
                   <img
                     src={currentImg}
                     alt={cat.name}
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-contain object-center"
                   />
                   {isUploading && (
                     <div className="absolute inset-0 bg-black/75 flex items-center justify-center text-xs font-bold text-[#c8a165] animate-pulse">

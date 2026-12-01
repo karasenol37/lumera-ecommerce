@@ -1,13 +1,21 @@
 import { prisma } from "@/lib/prisma";
+import {
+  DEFAULT_CATALOG_BUTTON_TEXT,
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  DEFAULT_WHATSAPP_NUMBER,
+  normalizeWhatsAppNumber,
+} from "@/lib/utils/whatsapp";
 
 export const DEFAULT_SETTINGS: Record<string, string> = {
-  topBannerText: "✨ Doğal Masif Ahşap & El İşçiliği Özel Tasarım Koleksiyonlar | 💬 WhatsApp Sipariş: 0535 874 69 09",
+  topBannerText: "✨ Doğal Masif Ahşap & El İşçiliği Özel Tasarım Koleksiyonlar",
   announcementBadge: "LUMERA LUXURY COLLECTION",
-  contactPhone: "0535 874 69 09",
-  contactEmail: "lumeratasarim@gmail.com",
+  contactPhone: DEFAULT_CONTACT_PHONE,
+  contactEmail: DEFAULT_CONTACT_EMAIL,
   contactAddress: "Kastamonu / Tosya",
   companyFullAddress: "Organize Sanayi Bölgesi, Marangozlar & Metal Sanayi Sitesi No: 14, Tosya / Kastamonu",
-  whatsappNumber: "905358746909",
+  whatsappNumber: DEFAULT_WHATSAPP_NUMBER,
+  catalogButtonText: DEFAULT_CATALOG_BUTTON_TEXT,
   category_image_hamak: "/images/categories/hamak.jpg",
   category_image_sezlong: "/images/categories/sezlong.jpg",
   category_image_semsiye: "/images/categories/semsiye.jpg",
@@ -40,6 +48,11 @@ export async function getSiteSettings(): Promise<Record<string, string>> {
           result[item.key] = item.value;
         }
       }
+    }
+
+    // contactPhone güncellendiyse whatsappNumber alanını da her zaman senkronize tut
+    if (result.contactPhone && result.contactPhone.trim()) {
+      result.whatsappNumber = normalizeWhatsAppNumber(result.contactPhone);
     }
 
     return result;

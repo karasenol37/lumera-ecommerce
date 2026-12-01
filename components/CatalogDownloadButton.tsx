@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { generateAndDownloadCatalogPdf } from "@/lib/utils/catalogPdfGenerator";
+import { DEFAULT_CATALOG_BUTTON_TEXT } from "@/lib/utils/whatsapp";
 
 interface CatalogDownloadButtonProps {
   variant?: "section" | "footer" | "admin-pricelist" | "admin-catalog";
@@ -10,7 +11,7 @@ interface CatalogDownloadButtonProps {
 
 export default function CatalogDownloadButton({
   variant = "section",
-  buttonText = "2027 otel ve plaj dış mekan trendleri katologumuzu indirin",
+  buttonText = DEFAULT_CATALOG_BUTTON_TEXT,
 }: CatalogDownloadButtonProps) {
   const [downloading, setDownloading] = useState(false);
 
@@ -18,10 +19,15 @@ export default function CatalogDownloadButton({
     if (downloading) return;
     setDownloading(true);
     try {
-      const res = await fetch("/api/catalog");
+      const res = await fetch("/api/catalog", { cache: "no-store" });
       const data = await res.json();
-      if (!res.ok || !data.products) {
+      if (!res.ok || !Array.isArray(data.products)) {
         throw new Error("Ürün verileri alınamadı.");
+      }
+
+      if (data.products.length === 0) {
+        alert("PDF oluşturmak için sistemde yayında olan aktif ürün bulunamadı.");
+        return;
       }
 
       await generateAndDownloadCatalogPdf({
@@ -31,7 +37,7 @@ export default function CatalogDownloadButton({
           title:
             data.settings?.catalogButtonText ||
             buttonText ||
-            "2027 Otel ve Plaj Dış Mekan Trendleri Kataloğu",
+            DEFAULT_CATALOG_BUTTON_TEXT,
           contactPhone: data.settings?.contactPhone,
           contactEmail: data.settings?.contactEmail,
           contactAddress: data.settings?.contactAddress,
@@ -83,7 +89,7 @@ export default function CatalogDownloadButton({
 
   if (variant === "footer") {
     return (
-      <div className="mb-10 sm:mb-14 rounded-3xl border border-[#c8a165]/35 bg-gradient-to-r from-[#111520] via-[#181e2c] to-[#111520] p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="mb-10 sm:mb-14 rounded-3xl border border-[#c8a165]/35 bg-gradient-to-r from-[#181512] via-[#221d17] to-[#181512] p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 text-center md:text-left">
           <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold tracking-[0.25em] text-[#c8a165] uppercase">
             <span>📘</span>
@@ -127,7 +133,7 @@ export default function CatalogDownloadButton({
   // Default: "section" variant for Home Page
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12">
-      <div className="relative overflow-hidden rounded-3xl border border-[#c8a165]/40 bg-gradient-to-br from-[#141822] via-[#1b2230] to-[#11141d] p-7 sm:p-12 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl border border-[#c8a165]/40 bg-gradient-to-br from-[#1b1713] via-[#231e18] to-[#151210] p-7 sm:p-12 shadow-2xl">
         <div className=" -top-24 -right-24 absolute h-72 w-72 rounded-full bg-[#c8a165]/15 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-3 text-center lg:text-left max-w-2xl">

@@ -1,4 +1,9 @@
 import { getSiteSettings } from "@/lib/services/settingsService";
+import {
+  getWhatsAppLink,
+  resolveContactEmail,
+  resolveContactPhone,
+} from "@/lib/utils/whatsapp";
 
 export default async function Hero() {
   const settings = await getSiteSettings();
@@ -8,6 +13,13 @@ export default async function Hero() {
   const heroSubtitle =
     settings.heroSubtitle ||
     "Açık hava yaşam alanlarınızı, doğal masif ahşap ve üst düzey el işçiliğiyle üretilmiş ultra-lüks bir dinlenme vahasına dönüştürün.";
+  const contactPhone = resolveContactPhone(settings);
+  const contactEmail = resolveContactEmail(settings);
+  const whatsappOrderUrl = getWhatsAppLink(
+    settings,
+    "Merhaba, sipariş vermek istiyorum."
+  );
+  const whatsappDirectUrl = getWhatsAppLink(settings);
 
   return (
     <section className="relative min-h-[90vh] overflow-hidden flex items-center justify-center bg-[#090a0f]">
@@ -56,7 +68,7 @@ export default async function Hero() {
             </a>
 
             <a
-              href="https://wa.me/905358746909?text=Merhaba,%20sipari%C5%9F%20vermek%20istiyorum."
+              href={whatsappOrderUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full bg-[#25D366]/15 border border-[#25D366]/40 px-5 sm:px-7 py-3.5 sm:py-4 text-xs sm:text-sm font-bold text-[#25D366] hover:bg-[#25D366] hover:text-black transition backdrop-blur-md flex items-center gap-2 shadow-lg hover:scale-105"
@@ -76,21 +88,21 @@ export default async function Hero() {
           {/* Quick Contact Micro Info on Hero */}
           <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-zinc-400 font-light">
             <a
-              href="https://wa.me/905358746909"
+              href={whatsappDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 hover:text-[#25D366] transition"
             >
               <span className="text-[#25D366]">📱</span>
-              <span>0535 874 69 09</span>
+              <span>{contactPhone}</span>
             </a>
             <span className="text-zinc-700 hidden sm:inline">•</span>
             <a
-              href="mailto:lumeratasarim@gmail.com"
+              href={`mailto:${contactEmail}`}
               className="flex items-center gap-1.5 hover:text-[#c8a165] transition"
             >
               <span className="text-[#c8a165]">✉️</span>
-              <span>lumeratasarim@gmail.com</span>
+              <span>{contactEmail}</span>
             </a>
           </div>
         </div>

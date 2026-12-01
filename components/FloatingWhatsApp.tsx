@@ -1,11 +1,15 @@
 "use client";
 
-export default function FloatingWhatsApp() {
-  const whatsappUrl =
-    "https://wa.me/905358746909?text=" +
-    encodeURIComponent(
-      "Merhaba LUMERA, ürünler ve sipariş hakkında bilgi almak istiyorum."
-    );
+import { useSiteSettings } from "@/context/SiteSettingsContext";
+import { getWhatsAppLink } from "@/lib/utils/whatsapp";
+
+export default function FloatingWhatsApp({ phone }: { phone?: string }) {
+  const { contactPhone } = useSiteSettings();
+  const activePhone = phone || contactPhone;
+  const whatsappUrl = getWhatsAppLink(
+    activePhone,
+    "Merhaba LUMERA, ürünler ve sipariş hakkında bilgi almak istiyorum."
+  );
 
   return (
     <aside

@@ -3,6 +3,7 @@
  */
 
 import { getProductImageUrl } from "@/lib/utils/productImage";
+import { getWhatsAppLink, resolveContactPhone } from "@/lib/utils/whatsapp";
 
 export function getSiteUrl(): string {
   const raw =
@@ -49,7 +50,8 @@ export function generateOrganizationSchema(
   siteUrl: string,
   settings?: Record<string, string>
 ) {
-  const phone = settings?.contactPhone || "+90 535 874 69 09";
+  const phone = resolveContactPhone(settings);
+  const whatsappUrl = getWhatsAppLink(settings);
 
   return {
     "@context": "https://schema.org",
@@ -74,7 +76,7 @@ export function generateOrganizationSchema(
     ],
     sameAs: [
       "https://www.instagram.com/lumeraoutdoor",
-      "https://wa.me/905358746909",
+      whatsappUrl,
     ],
   };
 }

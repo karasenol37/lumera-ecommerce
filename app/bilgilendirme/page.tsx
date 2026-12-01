@@ -4,6 +4,8 @@ import HeaderWrapper from "@/components/HeaderWrapper";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { getArticles } from "@/lib/services/articlesService";
+import { getSiteSettings } from "@/lib/services/settingsService";
+import { getWhatsAppLink } from "@/lib/utils/whatsapp";
 import {
   getSiteUrl,
   generateBreadcrumbSchema,
@@ -33,7 +35,14 @@ export const metadata: Metadata = {
 };
 
 export default async function BilgilendirmePage() {
-  const articles = await getArticles(true);
+  const [articles, settings] = await Promise.all([
+    getArticles(true),
+    getSiteSettings(),
+  ]);
+  const whatsappUrl = getWhatsAppLink(
+    settings,
+    "Merhaba, ürün bakımı ve kullanımı hakkında bilgi almak istiyorum."
+  );
 
   const breadcrumbSchema = generateBreadcrumbSchema(
     [
@@ -108,7 +117,7 @@ export default async function BilgilendirmePage() {
                 Ahşap bakımı, özel ölçü üretim veya kurulum hakkında ustalarımızdan doğrudan bilgi alabilirsiniz.
               </p>
               <a
-                href="https://wa.me/905358746909?text=Merhaba,%20ürün%20bakımı%20ve%20kullanımı%20hakkında%20bilgi%20almak%20istiyorum."
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#25D366] text-black font-extrabold text-xs shadow-md hover:bg-[#20bd5a] transition"
