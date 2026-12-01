@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0e0e0e;
-  --foreground: #f7f3eb;
-  --gold-primary: #c8a165;
+  --background: #f6f3ee;
+  --foreground: #181818;
+  --surface: #ffffff;
+  --surface-muted: #f1ece4;
+  --border-warm: #e5dfd5;
+  --gold-primary: #b89152;
   --gold-light: #e5c184;
-  --gold-dark: #a67c3b;
+  --gold-dark: #8f6b32;
 }
 
 @theme inline {
@@ -15,14 +18,14 @@
 }
 
 body {
-  background-color: #0e0e0e;
+  background-color: #f6f3ee;
   background-image: none;
-  color: #f7f3eb;
+  color: #181818;
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-/* Mat siyah banner ve sayfa arka planı bütünlüğü */
+/* Admin ve koyu paneller için temiz mat siyah yüzeyler */
 .bg-\[\#090a0f\] {
   background-color: #0e0e0e !important;
   background-image: none !important;
@@ -57,31 +60,42 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #ece6dc;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b2b2b;
+  background: #c8bfb2;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8a165;
+  background: #b89152;
 }
 
 /* Glassmorphism & Gold Gradient Utilities */
 .glass-panel {
-  background: rgba(20, 20, 20, 0.92);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e5dfd5;
 }
 
 .glass-panel-gold {
-  background: rgba(22, 22, 22, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(200, 161, 101, 0.3);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(184, 145, 82, 0.35);
+  box-shadow: 0 8px 30px 0 rgba(24, 20, 15, 0.06);
 }
 
 .gold-gradient-text {
+  background: linear-gradient(135deg, #b88b44 0%, #9b702e 55%, #7c561e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header .gold-gradient-text,
+footer .gold-gradient-text,
+.bg-\[\#0e0e0e\] .gold-gradient-text,
+.bg-\[\#0a0a0a\] .gold-gradient-text,
+.bg-\[\#141414\] .gold-gradient-text,
+.bg-\[\#090a0f\] .gold-gradient-text {
   background: linear-gradient(135deg, #e5c184 0%, #c8a165 50%, #a67c3b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -149,21 +163,31 @@ body {
 }
 
 .product-description-editor strong,
-.product-description-editor b,
-.product-description-content strong,
-.product-description-content b {
+.product-description-editor b {
   font-weight: 700;
   color: #ffffff;
 }
 
+.product-description-content strong,
+.product-description-content b {
+  font-weight: 700;
+  color: #181818;
+}
+
 .product-description-editor h2,
-.product-description-content h2,
 .product-description-editor h3,
-.product-description-content h3,
-.product-description-editor h4,
-.product-description-content h4 {
+.product-description-editor h4 {
   font-weight: 700;
   color: #e5c184;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-description-content h2,
+.product-description-content h3,
+.product-description-content h4 {
+  font-weight: 700;
+  color: #9e7432;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
 }
@@ -183,6 +207,6 @@ body {
 
 .product-description-content th,
 .product-description-content td {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #e5dfd5;
   padding: 0.5rem;
 }

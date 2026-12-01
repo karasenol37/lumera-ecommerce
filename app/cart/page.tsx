@@ -32,14 +32,14 @@ export default function CartPage() {
   const grandTotal = total + cargo;
 
   return (
-    <main className="min-h-screen bg-[#090a0f] px-3.5 sm:px-6 py-10 sm:py-16 pb-28 md:pb-16 text-white">
+    <main className="min-h-screen bg-[#f6f3ee] px-3.5 sm:px-6 py-10 sm:py-16 pb-28 md:pb-16 text-[#181818]">
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 sm:mb-10 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#181818]">
               Alışveriş Sepeti
             </h1>
-            <p className="text-zinc-400 text-xs sm:text-sm mt-1 font-light">
+            <p className="text-[#57534e] text-xs sm:text-sm mt-1 font-normal">
               Sepetinizdeki ürünleri inceleyin ve siparişinizi tamamlayın.
             </p>
           </div>
@@ -47,7 +47,7 @@ export default function CartPage() {
           {cart.length > 0 && (
             <button
               onClick={clearCart}
-              className="rounded-full border border-rose-500/40 bg-rose-500/10 px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-rose-300 transition hover:bg-rose-500 hover:text-white"
+              className="rounded-full border border-rose-300 bg-rose-50 px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-rose-700 transition hover:bg-rose-600 hover:text-white cursor-pointer"
             >
               Sepeti Temizle
             </button>
@@ -55,21 +55,21 @@ export default function CartPage() {
         </div>
 
         {cart.length === 0 ? (
-          <div className="rounded-3xl border border-white/10 bg-[#121420]/80 p-8 sm:p-16 text-center backdrop-blur-md shadow-2xl">
-            <div className="mx-auto flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-white/5 text-3xl sm:text-4xl mb-4">
+          <div className="rounded-3xl border border-[#e5dfd5] bg-white p-8 sm:p-16 text-center shadow-[0_8px_24px_rgba(24,20,15,0.05)]">
+            <div className="mx-auto flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-[#f6f3ee] text-3xl sm:text-4xl mb-4">
               🛒
             </div>
-            <h2 className="text-xl sm:text-3xl font-extrabold text-white">
+            <h2 className="text-xl sm:text-3xl font-extrabold text-[#181818]">
               Sepetinizde Henüz Ürün Bulunmuyor
             </h2>
 
-            <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-zinc-400 max-w-md mx-auto font-light">
+            <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#57534e] max-w-md mx-auto font-normal">
               Lüks hamak, şezlong, şemsiye ve ateş çukuru koleksiyonumuzu keşfederek alışverişe başlayabilirsiniz.
             </p>
 
             <Link
               href="/"
-              className="mt-6 sm:mt-8 inline-block rounded-full gold-gradient-btn px-6 sm:px-8 py-3 sm:py-4 text-xs sm:text-sm font-bold text-black shadow-xl"
+              className="mt-6 sm:mt-8 inline-block rounded-full gold-gradient-btn px-6 sm:px-8 py-3 sm:py-4 text-xs sm:text-sm font-bold text-black shadow-lg"
             >
               Koleksiyonu Keşfet →
             </Link>
@@ -81,25 +81,25 @@ export default function CartPage() {
               {cart.map((item) => (
                 <div
                   key={item.id}
-                  className="group rounded-2xl border border-white/10 bg-[#121420]/80 p-4 sm:p-6 backdrop-blur-md shadow-xl transition-all hover:border-[#c8a165]/40"
+                  className="group rounded-2xl border border-[#e5dfd5] bg-white p-4 sm:p-6 shadow-[0_6px_20px_rgba(24,20,15,0.05)] transition-all hover:border-[#b89152]/60"
                 >
                   <div className="flex gap-4 items-start">
                     <img
                       src={getProductImageUrl(item.image, item.name, 1)}
                       alt={item.name}
                       title={item.name}
-                      className="h-20 w-20 sm:h-32 sm:w-32 rounded-xl object-contain bg-[#101010] p-1 border border-white/10 shrink-0"
+                      className="h-20 w-20 sm:h-32 sm:w-32 rounded-xl object-contain bg-[#f1ece4] p-1 border border-[#e5dfd5] shrink-0"
                     />
 
                     <div className="flex flex-1 flex-col justify-between w-full min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h2 className="text-sm sm:text-xl font-bold text-white group-hover:text-[#c8a165] transition line-clamp-2">
+                          <h2 className="text-sm sm:text-xl font-bold text-[#181818] group-hover:text-[#9e773b] transition line-clamp-2">
                             {item.name}
                           </h2>
 
                           {item.selectedMaterial && (
-                            <span className="inline-block mt-1 text-[11px] font-medium text-[#c8a165] bg-[#c8a165]/10 border border-[#c8a165]/30 rounded-full px-2.5 py-0.5">
+                            <span className="inline-block mt-1 text-[11px] font-semibold text-[#9e773b] bg-[#f6f3ee] border border-[#d9cbb7] rounded-full px-2.5 py-0.5">
                               Materyal: {item.selectedMaterial}
                             </span>
                           )}
@@ -111,7 +111,7 @@ export default function CartPage() {
 
                         <button
                           onClick={() => removeFromCart(item.id, item.selectedMaterial)}
-                          className="p-1 sm:p-2 text-[11px] sm:text-xs font-semibold text-rose-400 hover:text-rose-300 transition shrink-0"
+                          className="p-1 sm:p-2 text-[11px] sm:text-xs font-semibold text-rose-600 hover:text-rose-700 transition shrink-0 cursor-pointer"
                           title="Ürünü Sil"
                         >
                           ✕ Sil
@@ -119,29 +119,29 @@ export default function CartPage() {
                       </div>
 
                       <div className="mt-3 sm:mt-6 flex items-center justify-between flex-wrap gap-2">
-                        <div className="flex items-center gap-2 sm:gap-3 bg-[#090a0f] rounded-full border border-white/10 px-2 sm:px-3 py-1 sm:py-1.5">
+                        <div className="flex items-center gap-2 sm:gap-3 bg-[#f6f3ee] rounded-full border border-[#e5dfd5] px-2 sm:px-3 py-1 sm:py-1.5">
                           <button
                             onClick={() => decreaseQuantity(item.id, item.selectedMaterial)}
-                            className="h-6 w-6 sm:h-7 sm:w-7 rounded-full bg-white/10 text-white font-bold hover:bg-[#c8a165] hover:text-black transition text-xs sm:text-sm"
+                            className="h-6 w-6 sm:h-7 sm:w-7 rounded-full bg-white text-[#181818] font-bold hover:bg-[#c8a165] hover:text-black transition text-xs sm:text-sm shadow-sm cursor-pointer"
                           >
                             −
                           </button>
 
-                          <span className="w-6 sm:w-8 text-center text-xs sm:text-sm font-bold text-white">
+                          <span className="w-6 sm:w-8 text-center text-xs sm:text-sm font-bold text-[#181818]">
                             {item.quantity}
                           </span>
 
                           <button
                             onClick={() => increaseQuantity(item.id, item.selectedMaterial)}
-                            className="h-6 w-6 sm:h-7 sm:w-7 rounded-full bg-white/10 text-white font-bold hover:bg-[#c8a165] hover:text-black transition text-xs sm:text-sm"
+                            className="h-6 w-6 sm:h-7 sm:w-7 rounded-full bg-white text-[#181818] font-bold hover:bg-[#c8a165] hover:text-black transition text-xs sm:text-sm shadow-sm cursor-pointer"
                           >
                             +
                           </button>
                         </div>
 
                         <div className="text-right">
-                          <span className="text-[10px] sm:text-xs text-zinc-400 block">Toplam</span>
-                          <span className="text-sm sm:text-lg font-extrabold text-white">
+                          <span className="text-[10px] sm:text-xs text-[#78716c] block">Toplam</span>
+                          <span className="text-sm sm:text-lg font-extrabold text-[#181818]">
                             ₺{(item.price * item.quantity).toLocaleString("tr-TR")}
                           </span>
                         </div>
@@ -153,50 +153,50 @@ export default function CartPage() {
 
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 sm:px-6 py-2.5 sm:py-3 text-xs font-semibold text-zinc-300 transition hover:border-[#c8a165] hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-[#d9cbb7] bg-white px-5 sm:px-6 py-2.5 sm:py-3 text-xs font-semibold text-[#181818] transition hover:border-[#b89152] hover:text-[#9e773b]"
               >
                 ← Alışverişe Devam Et
               </Link>
             </div>
 
             {/* Sipariş Özeti */}
-            <div className="h-fit rounded-2xl border border-white/10 bg-[#121420]/80 p-8 backdrop-blur-md shadow-2xl">
-              <h2 className="text-2xl font-bold text-white border-b border-white/10 pb-4">
+            <div className="h-fit rounded-2xl border border-[#e5dfd5] bg-white p-8 shadow-[0_8px_24px_rgba(24,20,15,0.06)]">
+              <h2 className="text-2xl font-bold text-[#181818] border-b border-[#eee8df] pb-4">
                 Sipariş Özeti
               </h2>
 
               <div className="mt-6 space-y-4 text-sm">
-                <div className="flex justify-between text-zinc-400">
+                <div className="flex justify-between text-[#57534e]">
                   <span>Toplam Ürün Adedi</span>
-                  <span className="font-semibold text-white">{totalQuantity} adet</span>
+                  <span className="font-semibold text-[#181818]">{totalQuantity} adet</span>
                 </div>
 
-                <div className="flex justify-between text-zinc-400">
+                <div className="flex justify-between text-[#57534e]">
                   <span>Ara Toplam</span>
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-[#181818]">
                     ₺{total.toLocaleString("tr-TR")}
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-1 text-zinc-400">
+                <div className="flex flex-col gap-1 text-[#57534e]">
                   <div className="flex justify-between items-center">
                     <span>Kargo Ücreti</span>
                     {cargo === 0 ? (
-                      <span className="text-emerald-400 font-bold">Ücretsiz Kargo</span>
+                      <span className="text-emerald-700 font-bold">Ücretsiz Kargo</span>
                     ) : (
-                      <span className="font-semibold text-white">
+                      <span className="font-semibold text-[#181818]">
                         ₺{cargo.toLocaleString("tr-TR")}
                       </span>
                     )}
                   </div>
                   {!shippingInfo.isFree && (
-                    <div className="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-2.5 mt-1 leading-relaxed">
+                    <div className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2.5 mt-1 leading-relaxed">
                       💡 {shippingInfo.breakdown}
                     </div>
                   )}
                 </div>
 
-                <div className="border-t border-white/10 pt-4 flex justify-between text-xl font-extrabold">
+                <div className="border-t border-[#eee8df] pt-4 flex justify-between text-xl font-extrabold text-[#181818]">
                   <span>Genel Toplam</span>
                   <span className="gold-gradient-text">
                     ₺{grandTotal.toLocaleString("tr-TR")}
@@ -224,7 +224,7 @@ export default function CartPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full rounded-full bg-[#25D366] py-4 text-center text-xs sm:text-sm font-extrabold text-black shadow-xl hover:bg-[#20bd5a] hover:scale-[1.02] transition"
+                  className="flex items-center justify-center gap-2 w-full rounded-full bg-[#25D366] py-4 text-center text-xs sm:text-sm font-extrabold text-black shadow-lg hover:bg-[#20bd5a] hover:scale-[1.02] transition"
                 >
                   <span className="text-base">💬</span>
                   <span>WhatsApp ile Sipariş Ver</span>
@@ -232,15 +232,15 @@ export default function CartPage() {
 
                 <Link
                   href="/checkout"
-                  className="flex items-center justify-center gap-2 w-full rounded-full bg-white/5 border border-white/15 py-3 text-center text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 hover:border-[#c8a165]/50 transition"
+                  className="flex items-center justify-center gap-2 w-full rounded-full bg-[#0e0e0e] py-3.5 text-center text-xs font-bold text-[#e5c184] hover:bg-[#1e1e1e] transition shadow-md"
                 >
                   <span>📝 Teslimat Adresi Girerek Sipariş Ver →</span>
                 </Link>
               </div>
 
-              <div className="mt-5 rounded-xl bg-[#090a0f] p-3.5 border border-white/5 text-center">
-                <p className="text-[11px] text-zinc-400 leading-relaxed font-light">
-                  ✨ Siparişleriniz <strong>WhatsApp</strong> ve <strong>Müşteri Temsilcimiz</strong> üzerinden anında teyit edilerek hazırlanır.
+              <div className="mt-5 rounded-xl bg-[#f6f3ee] p-3.5 border border-[#e5dfd5] text-center">
+                <p className="text-[11px] text-[#57534e] leading-relaxed font-normal">
+                  ✨ Siparişleriniz <strong className="text-[#181818]">WhatsApp</strong> ve <strong className="text-[#181818]">Müşteri Temsilcimiz</strong> üzerinden anında teyit edilerek hazırlanır.
                 </p>
               </div>
             </div>

@@ -30,27 +30,27 @@ export default async function ReturnPolicyPage() {
   const email = settings.contactEmail || "lumeratasarim@gmail.com";
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-[#f5efe6] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#f6f3ee] text-[#181818] flex flex-col justify-between">
       <HeaderWrapper />
 
 
       <main className="flex-1 mx-auto max-w-5xl px-6 py-20 w-full">
         <div className="mb-12 text-center">
-          <span className="text-xs font-semibold tracking-[0.3em] text-[#c8a165] uppercase">
+          <span className="text-xs font-bold tracking-[0.3em] text-[#9e773b] uppercase">
             MÜŞTERİ MEMNUNİYETİ
           </span>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white">
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-[#181818]">
             İptal ve İade Koşulları
           </h1>
-          <p className="mt-3 text-zinc-400 text-sm font-light">
+          <p className="mt-3 text-[#57534e] text-sm font-normal">
             LUMERA'dan verdiğiniz siparişlerin iade ve değişim süreçlerine dair bilgilendirme.
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-[#121420]/80 p-8 sm:p-12 backdrop-blur-md shadow-2xl space-y-8 text-sm text-zinc-300 leading-relaxed font-light">
+        <div className="rounded-3xl border border-[#e5dfd5] bg-white p-8 sm:p-12 shadow-[0_8px_24px_rgba(24,20,15,0.06)] space-y-8 text-sm text-[#3f3b36] leading-relaxed font-normal">
           {/* İADE SÜRECİ */}
           <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#181818] mb-3 flex items-center gap-2">
               <span>↩️</span> 14 Gün İade Hakkı
             </h2>
             <p>
@@ -60,7 +60,7 @@ export default async function ReturnPolicyPage() {
 
           {/* İADE ŞARTLARI */}
           <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#181818] mb-3 flex items-center gap-2">
               <span>📦</span> İade Şartları ve Dikkat Edilmesi Gerekenler
             </h2>
             <ul className="list-disc pl-5 space-y-2">
@@ -72,7 +72,7 @@ export default async function ReturnPolicyPage() {
 
           {/* İADE ADIMLARI */}
           <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#181818] mb-3 flex items-center gap-2">
               <span>📋</span> İade İşlemini Nasıl Başlatabilirsiniz?
             </h2>
             <ol className="list-decimal pl-5 space-y-3">
@@ -90,7 +90,7 @@ export default async function ReturnPolicyPage() {
 
           {/* SİPARİŞ İPTALİ */}
           <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#181818] mb-3 flex items-center gap-2">
               <span>🚫</span> Sipariş İptali
             </h2>
             <p>

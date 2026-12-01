@@ -41,19 +41,19 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#090a0f] px-6 py-16 text-white">
+    <main className="min-h-screen bg-[#f6f3ee] px-6 py-16 text-[#181818]">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12">
           <Link
             href="/cart"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#c8a165] hover:underline mb-4"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#9e773b] hover:underline mb-4"
           >
             ← Sepete Dön
           </Link>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#181818]">
             Teslimat & Ödeme Bilgileri
           </h1>
-          <p className="text-zinc-400 text-sm mt-2 font-light">
+          <p className="text-[#57534e] text-sm mt-2 font-normal">
             Lütfen siparişinizin teslim edileceği adres bilgilerini eksiksiz giriniz.
           </p>
         </div>
@@ -62,15 +62,15 @@ export default function CheckoutPage() {
           {/* FORM */}
           <form
             onSubmit={(e) => e.preventDefault()}
-            className="lg:col-span-2 rounded-2xl border border-white/10 bg-[#121420]/80 p-8 backdrop-blur-md shadow-2xl"
+            className="lg:col-span-2 rounded-2xl border border-[#e5dfd5] bg-white p-8 shadow-[0_8px_24px_rgba(24,20,15,0.06)]"
           >
-            <h2 className="text-xl font-bold text-white mb-6 border-b border-white/10 pb-4">
+            <h2 className="text-xl font-bold text-[#181818] mb-6 border-b border-[#eee8df] pb-4">
               1. Teslimat Adresi
             </h2>
 
             <div className="grid gap-6 md:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-2">
+                <label className="block text-xs font-semibold text-[#57534e] mb-2">
                   Ad Soyad *
                 </label>
                 <input
@@ -78,12 +78,12 @@ export default function CheckoutPage() {
                   placeholder="Ahmet Yılmaz"
                   value={form.fullName}
                   onChange={handleChange}
-                  className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
+                  className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-4 text-sm text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] focus:ring-2 focus:ring-[#b89152]/20 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-2">
+                <label className="block text-xs font-semibold text-[#57534e] mb-2">
                   Telefon Numarası *
                 </label>
                 <input
@@ -91,12 +91,12 @@ export default function CheckoutPage() {
                   placeholder="0532 000 00 00"
                   value={form.phone}
                   onChange={handleChange}
-                  className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
+                  className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-4 text-sm text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] focus:ring-2 focus:ring-[#b89152]/20 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-2">
+                <label className="block text-xs font-semibold text-[#57534e] mb-2">
                   E-posta Adresi *
                 </label>
                 <input
@@ -105,12 +105,12 @@ export default function CheckoutPage() {
                   placeholder="ahmet@example.com"
                   value={form.email}
                   onChange={handleChange}
-                  className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
+                  className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-4 text-sm text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] focus:ring-2 focus:ring-[#b89152]/20 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-2">
+                <label className="block text-xs font-semibold text-[#57534e] mb-2">
                   İl *
                 </label>
                 <input
@@ -118,12 +118,12 @@ export default function CheckoutPage() {
                   placeholder="İstanbul"
                   value={form.city}
                   onChange={handleChange}
-                  className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
+                  className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-4 text-sm text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] focus:ring-2 focus:ring-[#b89152]/20 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-2">
+                <label className="block text-xs font-semibold text-[#57534e] mb-2">
                   İlçe
                 </label>
                 <input
@@ -131,12 +131,12 @@ export default function CheckoutPage() {
                   placeholder="Kadıköy"
                   value={form.district}
                   onChange={handleChange}
-                  className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
+                  className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-4 text-sm text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] focus:ring-2 focus:ring-[#b89152]/20 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-2">
+                <label className="block text-xs font-semibold text-[#57534e] mb-2">
                   Posta Kodu
                 </label>
                 <input
@@ -144,13 +144,13 @@ export default function CheckoutPage() {
                   placeholder="34700"
                   value={form.postalCode}
                   onChange={handleChange}
-                  className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
+                  className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-4 text-sm text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] focus:ring-2 focus:ring-[#b89152]/20 outline-none transition-all"
                 />
               </div>
             </div>
 
             <div className="mt-6">
-              <label className="block text-xs font-medium text-zinc-400 mb-2">
+              <label className="block text-xs font-semibold text-[#57534e] mb-2">
                 Açık Adres (Mahalle, Cadde, Sokak, Bina No) *
               </label>
               <textarea
@@ -159,24 +159,24 @@ export default function CheckoutPage() {
                 value={form.address}
                 onChange={handleChange}
                 rows={4}
-                className="w-full rounded-xl bg-[#090a0f] border border-white/10 p-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#c8a165] focus:ring-2 focus:ring-[#c8a165]/20 outline-none transition-all"
+                className="w-full rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] p-4 text-sm text-[#181818] placeholder:text-[#8a8277] focus:border-[#b89152] focus:ring-2 focus:ring-[#b89152]/20 outline-none transition-all"
               />
             </div>
 
-            <div className="mt-8 border-t border-white/10 pt-6 space-y-4">
+            <div className="mt-8 border-t border-[#eee8df] pt-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-white">
+                <h2 className="text-xl font-bold text-[#181818]">
                   2. Sipariş Onayı & Ödeme Seçenekleri
                 </h2>
               </div>
 
               {/* Notice regarding current order mode */}
-              <div className="rounded-2xl border border-[#c8a165]/30 bg-[#c8a165]/10 p-4 text-xs text-zinc-300 leading-relaxed space-y-1 backdrop-blur-md">
-                <p className="font-bold text-[#e5c184] flex items-center gap-1.5">
+              <div className="rounded-2xl border border-[#d9cbb7] bg-[#f6f3ee] p-4 text-xs text-[#3f3b36] leading-relaxed space-y-1">
+                <p className="font-bold text-[#9e773b] flex items-center gap-1.5">
                   <span>ℹ️</span>
                   <span>WhatsApp & Müşteri Temsilcisi ile Hızlı Sipariş</span>
                 </p>
-                <p className="text-zinc-400 font-light">
+                <p className="text-[#57534e] font-normal">
                   Sipariş bilgileriniz doğrudan atölye yetkilimize iletilir. Temsilcimiz teslimat detaylarını sizinle teyit ederek siparişinizi hemen işleme alır. (Online kredi kartı pos entegrasyonu onay sürecindedir.)
                 </p>
               </div>
@@ -216,25 +216,25 @@ export default function CheckoutPage() {
                 }}
                 target={form.fullName && form.phone ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 w-full rounded-full bg-[#25D366] py-4 px-6 text-sm font-extrabold text-black shadow-2xl hover:bg-[#20bd5a] hover:scale-[1.01] transition duration-200"
+                className="flex items-center justify-center gap-2.5 w-full rounded-full bg-[#25D366] py-4 px-6 text-sm font-extrabold text-black shadow-lg hover:bg-[#20bd5a] hover:scale-[1.01] transition duration-200"
               >
                 <span className="text-lg">💬</span>
                 <span>WhatsApp ile Siparişi Tamamla & Gönder</span>
               </a>
 
               {/* Direct Call / Contact alternative */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-zinc-400">
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-[#57534e]">
                 <a
                   href={getTelLink(contactPhone)}
-                  className="flex items-center gap-1.5 hover:text-[#e5c184] transition"
+                  className="flex items-center gap-1.5 hover:text-[#9e773b] transition"
                 >
                   <span>📞 Telefonla Sipariş:</span>
-                  <strong className="text-white">{contactPhone}</strong>
+                  <strong className="text-[#181818]">{contactPhone}</strong>
                 </a>
-                <span className="hidden sm:inline text-zinc-700">•</span>
+                <span className="hidden sm:inline text-[#c8bfb2]">•</span>
                 <a
                   href={`mailto:${contactEmail}?subject=Lumera Sipariş Talebi - ${encodeURIComponent(form.fullName || "Müşteri")}`}
-                  className="flex items-center gap-1.5 hover:text-[#c8a165] transition"
+                  className="flex items-center gap-1.5 hover:text-[#9e773b] transition"
                 >
                   <span>✉️ E-posta:</span>
                   <span>{contactEmail}</span>
@@ -244,8 +244,8 @@ export default function CheckoutPage() {
           </form>
 
           {/* SİPARİŞ ÖZETİ */}
-          <div className="h-fit rounded-2xl border border-white/10 bg-[#121420]/80 p-8 backdrop-blur-md shadow-2xl">
-            <h2 className="text-2xl font-bold text-white border-b border-white/10 pb-4">
+          <div className="h-fit rounded-2xl border border-[#e5dfd5] bg-white p-8 shadow-[0_8px_24px_rgba(24,20,15,0.06)]">
+            <h2 className="text-2xl font-bold text-[#181818] border-b border-[#eee8df] pb-4">
               Sipariş Özeti
             </h2>
 
@@ -253,16 +253,16 @@ export default function CheckoutPage() {
               {cart.map((item, index) => (
                 <div
                   key={`${item.id}-${item.selectedMaterial || ""}-${index}`}
-                  className="flex items-center justify-between text-sm py-2 border-b border-white/5"
+                  className="flex items-center justify-between text-sm py-2 border-b border-[#eee8df]"
                 >
                   <div>
-                    <p className="font-semibold text-white">{item.name}</p>
+                    <p className="font-semibold text-[#181818]">{item.name}</p>
                     {item.selectedMaterial && (
-                      <p className="text-[11px] text-[#c8a165]">Materyal: {item.selectedMaterial}</p>
+                      <p className="text-[11px] text-[#9e773b]">Materyal: {item.selectedMaterial}</p>
                     )}
-                    <p className="text-xs text-zinc-400">{item.quantity} Adet</p>
+                    <p className="text-xs text-[#78716c]">{item.quantity} Adet</p>
                   </div>
-                  <span className="font-bold text-[#e5c184]">
+                  <span className="font-bold text-[#9e773b]">
                     ₺{(item.price * item.quantity).toLocaleString("tr-TR")}
                   </span>
                 </div>
@@ -270,28 +270,28 @@ export default function CheckoutPage() {
             </div>
 
             <div className="mt-6 space-y-3 text-sm">
-              <div className="flex justify-between text-zinc-400">
+              <div className="flex justify-between text-[#57534e]">
                 <span>Ara Toplam</span>
-                <span className="text-white">₺{total.toLocaleString("tr-TR")}</span>
+                <span className="text-[#181818] font-medium">₺{total.toLocaleString("tr-TR")}</span>
               </div>
 
-              <div className="flex flex-col gap-1 text-zinc-400">
+              <div className="flex flex-col gap-1 text-[#57534e]">
                 <div className="flex justify-between items-center">
                   <span>Kargo Ücreti</span>
                   {cargo === 0 ? (
-                    <span className="text-emerald-400 font-semibold">Ücretsiz Kargo</span>
+                    <span className="text-emerald-700 font-semibold">Ücretsiz Kargo</span>
                   ) : (
-                    <span className="text-white font-semibold">₺{cargo.toLocaleString("tr-TR")}</span>
+                    <span className="text-[#181818] font-semibold">₺{cargo.toLocaleString("tr-TR")}</span>
                   )}
                 </div>
                 {!shippingInfo.isFree && (
-                  <div className="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-2.5 mt-1 leading-relaxed">
+                  <div className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2.5 mt-1 leading-relaxed">
                     💡 {shippingInfo.breakdown}
                   </div>
                 )}
               </div>
 
-              <div className="border-t border-white/10 pt-4 flex justify-between text-xl font-extrabold">
+              <div className="border-t border-[#eee8df] pt-4 flex justify-between text-xl font-extrabold text-[#181818]">
                 <span>Toplam</span>
                 <span className="gold-gradient-text">
                   ₺{grandTotal.toLocaleString("tr-TR")}
@@ -299,7 +299,7 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            <div className="mt-8 text-center text-xs text-zinc-500 flex items-center justify-center gap-2">
+            <div className="mt-8 text-center text-xs text-[#78716c] flex items-center justify-center gap-2">
               <span>🔒 256-Bit Güvenli SSL Ödemesi</span>
             </div>
           </div>

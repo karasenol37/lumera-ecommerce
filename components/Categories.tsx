@@ -44,14 +44,14 @@ export default async function Categories() {
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12">
         <div>
-          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] sm:tracking-[0.3em] text-[#c8a165] uppercase">
+          <span className="text-[10px] sm:text-xs font-bold tracking-[0.25em] sm:tracking-[0.3em] text-[#9e773b] uppercase">
             ÖZEL KOLEKSİYONLAR
           </span>
-          <h2 className="mt-1.5 sm:mt-2 text-2xl sm:text-4xl md:text-5xl font-extrabold text-white">
+          <h2 className="mt-1.5 sm:mt-2 text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#181818]">
             Modeller & Koleksiyonlar
           </h2>
         </div>
-        <p className="mt-2 sm:mt-4 md:mt-0 text-zinc-300 max-w-md text-xs sm:text-sm font-light">
+        <p className="mt-2 sm:mt-4 md:mt-0 text-[#57534e] max-w-md text-xs sm:text-sm font-normal">
           Açık hava yaşam alanlarınız için en ince detayına kadar düşünülmüş gerçek premium koleksiyonlar.
         </p>
       </div>
@@ -61,10 +61,10 @@ export default async function Categories() {
           <Link
             key={category.name}
             href={`/kategori/${encodeURIComponent(category.name)}`}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#141414] backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#c8a165]/60 hover:shadow-[0_15px_35px_rgba(200,161,101,0.18)]"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e5dfd5] bg-white shadow-[0_6px_24px_rgba(24,20,15,0.05)] transition-all duration-500 hover:-translate-y-2 hover:border-[#b89152]/70 hover:shadow-[0_18px_36px_rgba(24,20,15,0.1)]"
           >
             {/* Görsel Konteyneri: Görsel orijinal en-boy oranıyla korunur */}
-            <div className="relative aspect-square w-full overflow-hidden bg-[#101010]">
+            <div className="relative aspect-square w-full overflow-hidden bg-[#f1ece4]">
               <Image
                 src={category.image}
                 alt={category.name}
@@ -72,9 +72,8 @@ export default async function Categories() {
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                 className="object-contain p-2.5 sm:p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/65 via-transparent to-transparent opacity-45 pointer-events-none" />
 
-              <div className="absolute top-2 right-2 rounded-full bg-[#0e0e0e]/85 backdrop-blur-md px-2 py-0.5 text-[8px] font-semibold tracking-wider text-[#e5c184] border border-[#c8a165]/30 shadow-sm">
+              <div className="absolute top-2 right-2 rounded-full bg-[#0e0e0e]/85 backdrop-blur-md px-2 py-0.5 text-[8px] font-semibold tracking-wider text-[#e5c184] border border-[#c8a165]/40 shadow-sm">
                 KOLEKSİYON
               </div>
             </div>
@@ -82,15 +81,15 @@ export default async function Categories() {
             {/* İçerik */}
             <div className="p-3 sm:p-5 flex flex-col flex-1 justify-between">
               <div>
-                <h3 className="text-sm sm:text-lg font-bold text-white transition-colors duration-200 group-hover:text-[#c8a165] line-clamp-1">
+                <h3 className="text-sm sm:text-lg font-bold text-[#181818] transition-colors duration-200 group-hover:text-[#9e773b] line-clamp-1">
                   {category.name}
                 </h3>
-                <p className="mt-1 text-[11px] sm:text-xs text-zinc-300 font-light leading-snug line-clamp-2">
+                <p className="mt-1 text-[11px] sm:text-xs text-[#57534e] font-normal leading-snug line-clamp-2">
                   {category.desc}
                 </p>
               </div>
 
-              <div className="mt-3 sm:mt-5 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-[#c8a165]">
+              <div className="mt-3 sm:mt-5 pt-2.5 border-t border-[#eee8df] flex items-center justify-between text-[11px] sm:text-xs font-bold text-[#9e773b]">
                 <span>Modelleri İncele</span>
                 <span className="transition-transform duration-300 group-hover:translate-x-1 text-sm">
                   →

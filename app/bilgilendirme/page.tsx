@@ -53,31 +53,31 @@ export default async function BilgilendirmePage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-[#f5efe6] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#f6f3ee] text-[#181818] flex flex-col justify-between">
       <JsonLd data={breadcrumbSchema} />
       <HeaderWrapper />
 
       <main className="flex-1 mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 w-full pb-28 md:pb-16">
         {/* Breadcrumb */}
-        <nav className="mb-8 flex items-center gap-2 text-xs text-zinc-400">
-          <Link href="/" className="hover:text-[#c8a165] transition">
+        <nav className="mb-8 flex items-center gap-2 text-xs text-[#57534e]">
+          <Link href="/" className="hover:text-[#9e773b] transition">
             Ana Sayfa
           </Link>
           <span>/</span>
-          <span className="text-white font-semibold">
+          <span className="text-[#181818] font-semibold">
             Bilgilendirme Yazıları & Rehber
           </span>
         </nav>
 
         {/* Hero Başlık */}
         <div className="mb-12">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#c8a165]/30 bg-[#c8a165]/10 px-4 py-1 text-[11px] font-bold tracking-[0.25em] text-[#e5c184] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#d9cbb7] bg-white px-4 py-1 text-[11px] font-bold tracking-[0.25em] text-[#9e773b] uppercase shadow-sm">
             📖 LUMERA BİLGİLENDİRME & BAKIM REHBERİ
           </span>
-          <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold text-[#181818] tracking-tight">
             Bilgilendirme Yazıları
           </h1>
-          <p className="mt-3 text-xs sm:text-base text-zinc-400 max-w-2xl font-light leading-relaxed">
+          <p className="mt-3 text-xs sm:text-base text-[#57534e] max-w-2xl font-normal leading-relaxed">
             Masif ahşap bahçe mobilyalarının bakımı, doğru ürün seçimi, kurulum ve uzun ömürlü dış mekan kullanımı hakkında hazırladığımız bilgilendirici rehber yazılarımız.
           </p>
         </div>
@@ -85,8 +85,8 @@ export default async function BilgilendirmePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Sol Sütun: Yazı Başlıkları & Hızlı Seçenekler Menüsü */}
           <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-3xl border border-white/10 bg-[#121420]/90 p-6 backdrop-blur-xl shadow-xl">
-              <h2 className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#c8a165] mb-4 flex items-center gap-2">
+            <div className="rounded-3xl border border-[#e5dfd5] bg-white p-6 shadow-[0_6px_20px_rgba(24,20,15,0.05)]">
+              <h2 className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9e773b] mb-4 flex items-center gap-2">
                 <span>📌</span>
                 <span>Bilgilendirme Başlıkları</span>
               </h2>
@@ -95,9 +95,9 @@ export default async function BilgilendirmePage() {
                   <Link
                     key={art.id}
                     href={`/bilgilendirme/${art.slug}`}
-                    className="block rounded-xl border border-white/5 bg-white/5 p-3 text-xs sm:text-sm text-zinc-200 hover:border-[#c8a165]/50 hover:bg-[#c8a165]/10 hover:text-[#e5c184] transition leading-snug"
+                    className="block rounded-xl border border-[#eee8df] bg-[#f6f3ee] p-3 text-xs sm:text-sm text-[#181818] hover:border-[#b89152] hover:bg-white hover:text-[#9e773b] transition leading-snug"
                   >
-                    <span className="block text-[10px] font-bold text-[#c8a165] uppercase mb-0.5">
+                    <span className="block text-[10px] font-bold text-[#9e773b] uppercase mb-0.5">
                       {art.category}
                     </span>
                     <span className="font-semibold">{art.title}</span>
@@ -106,7 +106,7 @@ export default async function BilgilendirmePage() {
               </nav>
             </div>
 
-            <div className="rounded-3xl border border-[#c8a165]/30 bg-gradient-to-br from-[#121420] to-[#1a1d2d] p-6 shadow-xl space-y-3">
+            <div className="rounded-3xl border border-[#c8a165]/35 bg-[#0e0e0e] p-6 shadow-xl space-y-3">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#e5c184]">
                 UZMAN DESTEĞİ
               </span>
@@ -131,20 +131,20 @@ export default async function BilgilendirmePage() {
           {/* Sağ Sütun: Yazı Kartları Listesi */}
           <div className="lg:col-span-8 space-y-6">
             {articles.length === 0 ? (
-              <div className="rounded-3xl border border-white/10 bg-[#121420]/80 p-12 text-center text-zinc-400 text-sm">
+              <div className="rounded-3xl border border-[#e5dfd5] bg-white p-12 text-center text-[#57534e] shadow-sm text-sm">
                 Henüz yayınlanmış bilgilendirme yazısı bulunmamaktadır.
               </div>
             ) : (
               articles.map((art) => (
                 <article
                   key={art.id}
-                  className="group overflow-hidden rounded-3xl border border-white/10 bg-[#121420]/85 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:border-[#c8a165]/50"
+                  className="group overflow-hidden rounded-3xl border border-[#e5dfd5] bg-white shadow-[0_8px_24px_rgba(24,20,15,0.05)] transition-all duration-300 hover:border-[#b89152]/60"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-12">
                     {art.image && (
                       <Link
                         href={`/bilgilendirme/${art.slug}`}
-                        className="sm:col-span-4 relative aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#151920]"
+                        className="sm:col-span-4 relative aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#f1ece4]"
                       >
                         <img
                           src={art.image}
@@ -161,10 +161,10 @@ export default async function BilgilendirmePage() {
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center gap-3 text-[11px]">
-                          <span className="rounded-full bg-[#c8a165]/15 border border-[#c8a165]/30 px-3 py-0.5 font-bold text-[#e5c184]">
+                          <span className="rounded-full bg-[#f6f3ee] border border-[#d9cbb7] px-3 py-0.5 font-bold text-[#9e773b]">
                             {art.category}
                           </span>
-                          <span className="text-zinc-500">
+                          <span className="text-[#78716c]">
                             {new Date(art.createdAt).toLocaleDateString("tr-TR", {
                               day: "numeric",
                               month: "long",
@@ -174,20 +174,20 @@ export default async function BilgilendirmePage() {
                         </div>
 
                         <Link href={`/bilgilendirme/${art.slug}`}>
-                          <h2 className="text-lg sm:text-2xl font-extrabold text-white group-hover:text-[#c8a165] transition leading-snug">
+                          <h2 className="text-lg sm:text-2xl font-extrabold text-[#181818] group-hover:text-[#9e773b] transition leading-snug">
                             {art.title}
                           </h2>
                         </Link>
 
-                        <p className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed line-clamp-3">
+                        <p className="text-xs sm:text-sm text-[#57534e] font-normal leading-relaxed line-clamp-3">
                           {art.summary}
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                      <div className="pt-3 border-t border-[#eee8df] flex items-center justify-between">
                         <Link
                           href={`/bilgilendirme/${art.slug}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#c8a165] hover:text-[#e5c184] transition"
+                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#9e773b] hover:text-[#7c561e] transition"
                         >
                           <span>Yazının Tamamını Oku</span>
                           <span className="transition-transform group-hover:translate-x-1">

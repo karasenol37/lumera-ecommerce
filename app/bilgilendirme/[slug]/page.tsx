@@ -69,33 +69,33 @@ export default async function ArticleDetailPage({ params }: Props) {
   );
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-[#f5efe6] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#f6f3ee] text-[#181818] flex flex-col justify-between">
       <JsonLd data={breadcrumbSchema} />
       <HeaderWrapper />
 
       <main className="flex-1 mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 w-full pb-28 md:pb-16">
         {/* Breadcrumb */}
-        <nav className="mb-8 flex items-center justify-between text-xs text-zinc-400">
+        <nav className="mb-8 flex items-center justify-between text-xs text-[#57534e]">
           <div className="flex items-center gap-2 flex-wrap">
-            <Link href="/" className="hover:text-[#c8a165] transition">
+            <Link href="/" className="hover:text-[#9e773b] transition">
               Ana Sayfa
             </Link>
             <span>/</span>
             <Link
               href="/bilgilendirme"
-              className="hover:text-[#c8a165] transition"
+              className="hover:text-[#9e773b] transition"
             >
               Bilgilendirme Yazıları
             </Link>
             <span>/</span>
-            <span className="text-white font-semibold truncate max-w-[240px]">
+            <span className="text-[#181818] font-semibold truncate max-w-[240px]">
               {article.title}
             </span>
           </div>
 
           <Link
             href="/bilgilendirme"
-            className="hidden sm:inline-flex items-center gap-1.5 font-semibold text-[#c8a165] hover:text-[#e5c184] transition"
+            className="hidden sm:inline-flex items-center gap-1.5 font-bold text-[#9e773b] hover:text-[#7c561e] transition"
           >
             ← Tüm Yazılara Dön
           </Link>
@@ -104,8 +104,8 @@ export default async function ArticleDetailPage({ params }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Sol Sütun: Diğer Bilgilendirme Yazıları Seçenekleri */}
           <aside className="lg:col-span-4 space-y-6 order-2 lg:order-1">
-            <div className="rounded-3xl border border-white/10 bg-[#121420]/90 p-6 backdrop-blur-xl shadow-xl">
-              <h2 className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#c8a165] mb-4 flex items-center gap-2">
+            <div className="rounded-3xl border border-[#e5dfd5] bg-white p-6 shadow-[0_6px_20px_rgba(24,20,15,0.05)]">
+              <h2 className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9e773b] mb-4 flex items-center gap-2">
                 <span>📖</span>
                 <span>Diğer Bilgilendirme Yazıları</span>
               </h2>
@@ -118,11 +118,11 @@ export default async function ArticleDetailPage({ params }: Props) {
                       href={`/bilgilendirme/${art.slug}`}
                       className={`block rounded-xl border p-3 text-xs sm:text-sm transition leading-snug ${
                         isCurrent
-                          ? "border-[#c8a165] bg-[#c8a165]/15 text-[#e5c184] font-bold"
-                          : "border-white/5 bg-white/5 text-zinc-200 hover:border-[#c8a165]/50 hover:bg-[#c8a165]/10"
+                          ? "border-[#b89152] bg-[#f6f3ee] text-[#9e773b] font-bold"
+                          : "border-[#eee8df] bg-[#f6f3ee]/60 text-[#181818] hover:border-[#b89152] hover:bg-white"
                       }`}
                     >
-                      <span className="block text-[10px] font-bold text-[#c8a165] uppercase mb-0.5">
+                      <span className="block text-[10px] font-bold text-[#9e773b] uppercase mb-0.5">
                         {art.category}
                       </span>
                       <span>{art.title}</span>
@@ -132,7 +132,7 @@ export default async function ArticleDetailPage({ params }: Props) {
               </nav>
             </div>
 
-            <div className="rounded-3xl border border-[#c8a165]/30 bg-gradient-to-br from-[#121420] to-[#1a1d2d] p-6 shadow-xl space-y-3">
+            <div className="rounded-3xl border border-[#c8a165]/35 bg-[#0e0e0e] p-6 shadow-xl space-y-3">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#e5c184]">
                 LUMERA KOLEKSİYONLARI
               </span>
@@ -152,13 +152,13 @@ export default async function ArticleDetailPage({ params }: Props) {
           </aside>
 
           {/* Sağ Sütun: Yazı İçeriği */}
-          <article className="lg:col-span-8 order-1 lg:order-2 rounded-3xl border border-white/10 bg-[#121420]/90 p-6 sm:p-10 backdrop-blur-xl shadow-2xl space-y-6">
-            <div className="space-y-3 border-b border-white/10 pb-6">
+          <article className="lg:col-span-8 order-1 lg:order-2 rounded-3xl border border-[#e5dfd5] bg-white p-6 sm:p-10 shadow-[0_8px_24px_rgba(24,20,15,0.06)] space-y-6">
+            <div className="space-y-3 border-b border-[#eee8df] pb-6">
               <div className="flex flex-wrap items-center gap-3 text-xs">
-                <span className="rounded-full bg-[#c8a165]/15 border border-[#c8a165]/30 px-3.5 py-1 font-bold text-[#e5c184]">
+                <span className="rounded-full bg-[#f6f3ee] border border-[#d9cbb7] px-3.5 py-1 font-bold text-[#9e773b]">
                   {article.category}
                 </span>
-                <span className="text-zinc-400">
+                <span className="text-[#78716c]">
                   {new Date(article.createdAt).toLocaleDateString("tr-TR", {
                     day: "numeric",
                     month: "long",
@@ -167,19 +167,19 @@ export default async function ArticleDetailPage({ params }: Props) {
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#181818] leading-tight">
                 {article.title}
               </h1>
 
               {article.summary && (
-                <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+                <p className="text-sm sm:text-base text-[#57534e] font-normal leading-relaxed">
                   {article.summary}
                 </p>
               )}
             </div>
 
             {article.image && (
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#151920]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#e5dfd5] bg-[#f1ece4]">
                 <img
                   src={article.image}
                   alt={article.title}
@@ -189,7 +189,7 @@ export default async function ArticleDetailPage({ params }: Props) {
             )}
 
             <div
-              className="product-description-content text-sm sm:text-base leading-relaxed text-zinc-200 font-light space-y-4 pt-2"
+              className="product-description-content text-sm sm:text-base leading-relaxed text-[#3f3b36] font-normal space-y-4 pt-2"
               dangerouslySetInnerHTML={{
                 __html: formatProductDescription(article.content),
               }}

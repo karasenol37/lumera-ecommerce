@@ -21,15 +21,15 @@ export default function RelatedProducts({
   if (!products || products.length === 0) return null;
 
   return (
-    <section className="mt-24 border-t border-white/10 pt-16">
+    <section className="mt-24 border-t border-[#e5dfd5] pt-16">
       <div className="text-center mb-12">
-        <span className="text-[11px] font-semibold tracking-[0.3em] text-[#c8a165] uppercase">
+        <span className="text-[11px] font-bold tracking-[0.3em] text-[#9e773b] uppercase">
           TAMAMLAYICI PARÇALAR
         </span>
-        <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-white">
+        <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-[#181818]">
           İlginizi Çekebilecek Diğer Koleksiyon Parçaları
         </h2>
-        <p className="mt-3 text-xs sm:text-sm text-zinc-400 font-light max-w-lg mx-auto">
+        <p className="mt-3 text-xs sm:text-sm text-[#57534e] font-normal max-w-lg mx-auto">
           Aynı üst düzey el işçiliği ve masif ahşap kalitesiyle üretilmiş alternatif dinlenme koleksiyonlarımız.
         </p>
       </div>

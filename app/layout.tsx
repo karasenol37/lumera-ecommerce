@@ -112,13 +112,13 @@ export default async function RootLayout({
   return (
     <html
       lang="tr"
-      className={`${plusJakartaSans.variable} font-sans h-full antialiased dark`}
+      className={`${plusJakartaSans.variable} font-sans h-full antialiased`}
     >
       <head>
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
-      <body className="min-h-screen bg-[#0e0e0e] text-[#f7f3eb] selection:bg-[#c8a165] selection:text-black">
+      <body className="min-h-screen bg-[#f6f3ee] text-[#181818] selection:bg-[#c8a165] selection:text-black">
         <SiteSettingsProvider initialSettings={settings}>
           <CartProvider userId={userId}>
             <FavoriteProvider userId={userId}>

@@ -36,7 +36,7 @@ export default async function Home() {
     settings.catalogButtonText || DEFAULT_CATALOG_BUTTON_TEXT;
 
   return (
-    <div className="min-h-screen bg-transparent text-[#f7f3eb] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#f6f3ee] text-[#181818] flex flex-col justify-between">
       <HeaderWrapper />
       <main className="flex-1 pt-6">
         <Categories />

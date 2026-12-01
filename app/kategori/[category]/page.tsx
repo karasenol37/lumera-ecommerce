@@ -124,17 +124,17 @@ export default async function CategoryPage({ params }: Props) {
   );
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-white flex flex-col justify-between">
+    <div className="min-h-screen bg-[#f6f3ee] text-[#181818] flex flex-col justify-between">
       <JsonLd data={collectionSchema} />
       <JsonLd data={breadcrumbSchema} />
       <HeaderWrapper />
 
       <main className="flex-1 mx-auto max-w-7xl w-full px-3.5 sm:px-6 py-10 sm:py-16 pb-28 md:pb-16">
-        <p className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] sm:tracking-[0.3em] text-[#c8a165] uppercase">
+        <p className="text-[10px] sm:text-xs font-bold tracking-[0.25em] sm:tracking-[0.3em] text-[#9e773b] uppercase">
           LUMERA COLLECTION
         </p>
 
-        <h1 className="mt-2 sm:mt-4 text-3xl sm:text-5xl font-extrabold">
+        <h1 className="mt-2 sm:mt-4 text-3xl sm:text-5xl font-extrabold text-[#181818]">
           {decodedCategory}
         </h1>
 
@@ -148,7 +148,7 @@ export default async function CategoryPage({ params }: Props) {
           }`}
         >
           {products.length === 0 ? (
-            <div className="col-span-full rounded-2xl border border-white/10 bg-[#121420]/80 p-8 sm:p-12 text-center text-zinc-400 text-xs sm:text-sm">
+            <div className="col-span-full rounded-2xl border border-[#e5dfd5] bg-white p-8 sm:p-12 text-center text-[#57534e] shadow-sm text-xs sm:text-sm">
               Bu kategoride ürün bulunamadı.
             </div>
           ) : (

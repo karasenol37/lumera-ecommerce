@@ -64,7 +64,7 @@ export default async function ContactPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-[#f5efe6] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#f6f3ee] text-[#181818] flex flex-col justify-between">
       <JsonLd data={contactSchema} />
       <JsonLd data={breadcrumbSchema} />
       <HeaderWrapper />
@@ -72,13 +72,13 @@ export default async function ContactPage() {
 
       <main className="flex-1 mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-20 w-full pb-24 md:pb-20">
         <div className="mb-10 sm:mb-16 text-center">
-          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] sm:tracking-[0.3em] text-[#c8a165] uppercase">
+          <span className="text-[10px] sm:text-xs font-bold tracking-[0.25em] sm:tracking-[0.3em] text-[#9e773b] uppercase">
             BİZE ULAŞIN
           </span>
-          <h1 className="mt-2 sm:mt-3 text-3xl sm:text-5xl font-extrabold text-white">
+          <h1 className="mt-2 sm:mt-3 text-3xl sm:text-5xl font-extrabold text-[#181818]">
             İletişim & WhatsApp Sipariş Hattı
           </h1>
-          <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto font-light">
+          <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-[#57534e] max-w-xl mx-auto font-normal">
             Sorularınız, ürün detayları veya doğrudan WhatsApp üzerinden sipariş vermek için dilediğiniz zaman bizimle iletişime geçebilirsiniz.
           </p>
         </div>
@@ -87,13 +87,13 @@ export default async function ContactPage() {
           {/* İletişim Bilgileri Kartları */}
           <div className="space-y-4 sm:space-y-6">
             {/* WhatsApp Card (High Priority) */}
-            <div className="rounded-2xl border border-[#25D366]/40 bg-[#121420]/90 p-6 sm:p-8 backdrop-blur-md shadow-xl transition-all hover:border-[#25D366] hover:shadow-[0_10px_30px_rgba(37,211,102,0.2)]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#25D366]/20 text-[#25D366] text-2xl mb-4">
+            <div className="rounded-2xl border border-[#25D366]/50 bg-white p-6 sm:p-8 shadow-[0_8px_24px_rgba(24,20,15,0.06)] transition-all hover:border-[#25D366] hover:shadow-[0_12px_30px_rgba(37,211,102,0.16)]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 text-2xl mb-4">
                 💬
               </div>
-              <h3 className="text-lg font-bold text-white">WhatsApp Sipariş & Destek</h3>
-              <p className="text-xs text-zinc-400 mt-1">Anında mesajlaşarak siparişinizi oluşturun veya soru sorun.</p>
-              <p className="text-base font-bold text-[#25D366] mt-3">
+              <h3 className="text-lg font-bold text-[#181818]">WhatsApp Sipariş & Destek</h3>
+              <p className="text-xs text-[#57534e] mt-1">Anında mesajlaşarak siparişinizi oluşturun veya soru sorun.</p>
+              <p className="text-base font-bold text-emerald-700 mt-3">
                 {phone}
               </p>
               <a
@@ -107,64 +107,64 @@ export default async function ContactPage() {
             </div>
 
             {/* Telefon & Müşteri Hizmetleri */}
-            <div className="rounded-2xl border border-white/10 bg-[#121420]/80 p-6 sm:p-8 backdrop-blur-md shadow-xl transition-all hover:border-[#c8a165]/50">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#c8a165]/20 text-[#e5c184] text-2xl mb-4">
+            <div className="rounded-2xl border border-[#e5dfd5] bg-white p-6 sm:p-8 shadow-[0_6px_20px_rgba(24,20,15,0.05)] transition-all hover:border-[#b89152]/60">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f6f3ee] border border-[#d9cbb7] text-[#9e773b] text-2xl mb-4">
                 📞
               </div>
-              <h3 className="text-lg font-bold text-white">Telefon İletişim</h3>
-              <p className="text-xs text-zinc-400 mt-1">Haftanın her günü 09:00 - 21:00 saatleri arasında aktif.</p>
+              <h3 className="text-lg font-bold text-[#181818]">Telefon İletişim</h3>
+              <p className="text-xs text-[#57534e] mt-1">Haftanın her günü 09:00 - 21:00 saatleri arasında aktif.</p>
               <a
                 href={getTelLink(phone)}
-                className="inline-block text-sm font-semibold text-[#e5c184] mt-3 hover:underline"
+                className="inline-block text-sm font-bold text-[#9e773b] mt-3 hover:underline"
               >
                 ☎ {phone}
               </a>
             </div>
 
             {/* E-posta & Destek */}
-            <div className="rounded-2xl border border-white/10 bg-[#121420]/80 p-6 sm:p-8 backdrop-blur-md shadow-xl transition-all hover:border-[#c8a165]/50">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#c8a165]/20 text-[#e5c184] text-2xl mb-4">
+            <div className="rounded-2xl border border-[#e5dfd5] bg-white p-6 sm:p-8 shadow-[0_6px_20px_rgba(24,20,15,0.05)] transition-all hover:border-[#b89152]/60">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f6f3ee] border border-[#d9cbb7] text-[#9e773b] text-2xl mb-4">
                 ✉️
               </div>
-              <h3 className="text-lg font-bold text-white">E-posta & Destek</h3>
-              <p className="text-xs text-zinc-400 mt-1">Tüm kurumsal soru ve talepleriniz için.</p>
+              <h3 className="text-lg font-bold text-[#181818]">E-posta & Destek</h3>
+              <p className="text-xs text-[#57534e] mt-1">Tüm kurumsal soru ve talepleriniz için.</p>
               <a
                 href={`mailto:${email}`}
-                className="inline-block text-sm font-semibold text-[#e5c184] mt-3 hover:underline"
+                className="inline-block text-sm font-bold text-[#9e773b] mt-3 hover:underline"
               >
                 ✉ {email}
               </a>
             </div>
 
             {/* Açık Adres & Fabrika */}
-            <div className="rounded-2xl border border-white/10 bg-[#121420]/80 p-6 sm:p-8 backdrop-blur-md shadow-xl transition-all hover:border-[#c8a165]/50">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#c8a165]/20 text-[#e5c184] text-2xl mb-4">
+            <div className="rounded-2xl border border-[#e5dfd5] bg-white p-6 sm:p-8 shadow-[0_6px_20px_rgba(24,20,15,0.05)] transition-all hover:border-[#b89152]/60">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f6f3ee] border border-[#d9cbb7] text-[#9e773b] text-2xl mb-4">
                 🏢
               </div>
-              <h3 className="text-lg font-bold text-white">Fabrika, Atölye & Showroom</h3>
-              <p className="text-xs text-zinc-400 mt-1">LUMERA Luxury Outdoor & Tasarım</p>
-              <div className="text-sm text-zinc-300 mt-3.5 space-y-2.5">
+              <h3 className="text-lg font-bold text-[#181818]">Fabrika, Atölye & Showroom</h3>
+              <p className="text-xs text-[#57534e] mt-1">LUMERA Luxury Outdoor & Tasarım</p>
+              <div className="text-sm text-[#3f3b36] mt-3.5 space-y-2.5">
                 <p className="flex items-start gap-2">
-                  <span className="text-[#c8a165] shrink-0 text-base">📍</span>
+                  <span className="text-[#9e773b] shrink-0 text-base">📍</span>
                   <span>
-                    <strong className="text-white block text-xs uppercase tracking-wider mb-1">Açık Adres:</strong>
+                    <strong className="text-[#181818] block text-xs uppercase tracking-wider mb-1">Açık Adres:</strong>
                     {fullAddress}
                   </span>
                 </p>
-                <p className="flex items-center gap-2 text-xs text-zinc-400 pt-2 border-t border-white/5">
-                  <span className="text-[#c8a165]">🏭</span>
-                  <span>Üretim & Sevkiyat: <strong className="text-zinc-200">{shortAddress}</strong></span>
+                <p className="flex items-center gap-2 text-xs text-[#57534e] pt-2 border-t border-[#eee8df]">
+                  <span className="text-[#9e773b]">🏭</span>
+                  <span>Üretim & Sevkiyat: <strong className="text-[#181818]">{shortAddress}</strong></span>
                 </p>
               </div>
             </div>
           </div>
 
           {/* İletişim Formu */}
-          <div className="lg:col-span-2 rounded-2xl border border-white/10 bg-[#121420]/80 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+          <div className="lg:col-span-2 rounded-2xl border border-[#e5dfd5] bg-white p-6 sm:p-8 shadow-[0_8px_24px_rgba(24,20,15,0.06)]">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#181818] mb-2">
               Bize Mesaj Gönderin
             </h2>
-            <p className="text-xs text-zinc-400 mb-6 sm:mb-8 font-light">
+            <p className="text-xs text-[#57534e] mb-6 sm:mb-8 font-normal">
               Formu doldurarak soru ve taleplerinizi iletebilirsiniz. Ekibimiz kısa süre içerisinde size dönüş yapacaktır.
             </p>
 

@@ -66,10 +66,10 @@ export default function FavoriteButton({ id, name, price, image }: Props) {
       onClick={toggleFavorite}
       disabled={loading}
       title={favInContext ? "Favorilerden Çıkar" : "Favorilere Ekle"}
-      className={`relative flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-all duration-300 shadow-xl ${
+      className={`relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full backdrop-blur-md transition-all duration-300 shadow-md ${
         favInContext
-          ? "bg-red-500/20 border border-red-500/60 text-red-500 hover:bg-red-500/30 hover:scale-110 shadow-red-500/20"
-          : "bg-black/60 border border-white/15 text-zinc-400 hover:border-red-500/50 hover:text-red-400 hover:scale-110"
+          ? "bg-white border border-rose-500/60 text-rose-500 hover:bg-rose-50 hover:scale-110"
+          : "bg-white/90 border border-[#e5dfd5] text-[#57534e] hover:border-rose-500/50 hover:text-rose-500 hover:scale-110"
       }`}
     >
       <svg
