@@ -6,6 +6,11 @@ import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { calculateShipping } from "@/lib/utils/shipping";
 import { getProductImageUrl } from "@/lib/utils/productImage";
 import { getWhatsAppLink } from "@/lib/utils/whatsapp";
+import {
+  calculateCartTotals,
+  calculatePriceWithKdv,
+  formatTryAmount,
+} from "@/lib/utils/tax";
 
 export default function CartPage() {
   const { contactPhone } = useSiteSettings();
@@ -28,8 +33,14 @@ export default function CartPage() {
   );
 
   const shippingInfo = calculateShipping(cart);
-  const cargo = shippingInfo.totalCargo;
-  const grandTotal = total + cargo;
+  const {
+    kdvRate,
+    subtotalExclKdv,
+    kdvAmount,
+    subtotalInclKdv,
+    cargo,
+    grandTotal,
+  } = calculateCartTotals(total, shippingInfo.totalCargo);
 
   return (
     <main className="min-h-screen bg-[#f6f3ee] px-3.5 sm:px-6 py-10 sm:py-16 pb-28 md:pb-16 text-[#181818]">
@@ -105,7 +116,10 @@ export default function CartPage() {
                           )}
 
                           <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm font-semibold gold-gradient-text">
-                            ₺{item.price.toLocaleString("tr-TR")}
+                            ₺{formatTryAmount(item.price)}{" "}
+                            <span className="text-[11px] font-bold text-[#57534e]">
+                              +KDV
+                            </span>
                           </p>
                         </div>
 
@@ -140,9 +154,20 @@ export default function CartPage() {
                         </div>
 
                         <div className="text-right">
-                          <span className="text-[10px] sm:text-xs text-[#78716c] block">Toplam</span>
+                          <span className="text-[10px] sm:text-xs text-[#78716c] block">
+                            Ara Toplam (KDV Hariç)
+                          </span>
                           <span className="text-sm sm:text-lg font-extrabold text-[#181818]">
-                            ₺{(item.price * item.quantity).toLocaleString("tr-TR")}
+                            ₺{formatTryAmount(item.price * item.quantity)}{" "}
+                            <span className="text-[11px] sm:text-xs font-bold text-[#57534e]">
+                              +KDV
+                            </span>
+                          </span>
+                          <span className="block text-[10px] sm:text-xs font-semibold text-[#9e773b] mt-0.5">
+                            KDV Dahil (%{kdvRate}): ₺
+                            {formatTryAmount(
+                              calculatePriceWithKdv(item.price * item.quantity)
+                            )}
                           </span>
                         </div>
                       </div>
@@ -165,16 +190,30 @@ export default function CartPage() {
                 Sipariş Özeti
               </h2>
 
-              <div className="mt-6 space-y-4 text-sm">
+              <div className="mt-6 space-y-3.5 text-sm">
                 <div className="flex justify-between text-[#57534e]">
                   <span>Toplam Ürün Adedi</span>
                   <span className="font-semibold text-[#181818]">{totalQuantity} adet</span>
                 </div>
 
                 <div className="flex justify-between text-[#57534e]">
-                  <span>Ara Toplam</span>
+                  <span>Ara Toplam (KDV Hariç)</span>
                   <span className="font-semibold text-[#181818]">
-                    ₺{total.toLocaleString("tr-TR")}
+                    ₺{formatTryAmount(subtotalExclKdv)}
+                  </span>
+                </div>
+
+                <div className="flex justify-between items-center rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] px-3 py-2.5 text-[#3f3b36]">
+                  <span className="font-medium">KDV Tutarı (%{kdvRate})</span>
+                  <span className="font-bold text-[#9e773b]">
+                    + ₺{formatTryAmount(kdvAmount)}
+                  </span>
+                </div>
+
+                <div className="flex justify-between text-[#57534e]">
+                  <span>KDV Dahil Ürün Toplamı</span>
+                  <span className="font-semibold text-[#181818]">
+                    ₺{formatTryAmount(subtotalInclKdv)}
                   </span>
                 </div>
 
@@ -185,7 +224,7 @@ export default function CartPage() {
                       <span className="text-emerald-700 font-bold">Ücretsiz Kargo</span>
                     ) : (
                       <span className="font-semibold text-[#181818]">
-                        ₺{cargo.toLocaleString("tr-TR")}
+                        ₺{formatTryAmount(cargo)}
                       </span>
                     )}
                   </div>
@@ -196,10 +235,17 @@ export default function CartPage() {
                   )}
                 </div>
 
-                <div className="border-t border-[#eee8df] pt-4 flex justify-between text-xl font-extrabold text-[#181818]">
-                  <span>Genel Toplam</span>
-                  <span className="gold-gradient-text">
-                    ₺{grandTotal.toLocaleString("tr-TR")}
+                <div className="border-t border-[#eee8df] pt-4 flex items-end justify-between text-[#181818]">
+                  <div>
+                    <span className="block text-lg sm:text-xl font-extrabold leading-tight">
+                      Genel Toplam
+                    </span>
+                    <span className="block text-[11px] font-medium text-[#78716c]">
+                      %{kdvRate} KDV dahildir
+                    </span>
+                  </div>
+                  <span className="text-xl sm:text-2xl font-extrabold gold-gradient-text">
+                    ₺{formatTryAmount(grandTotal)}
                   </span>
                 </div>
               </div>
@@ -213,14 +259,17 @@ export default function CartPage() {
                       cart
                         .map(
                           (item, idx) =>
-                            `${idx + 1}. ${item.name}${item.selectedMaterial ? ` [Materyal: ${item.selectedMaterial}]` : ""} (${item.quantity} Adet) - ₺${(
+                            `${idx + 1}. ${item.name}${item.selectedMaterial ? ` [Materyal: ${item.selectedMaterial}]` : ""} (${item.quantity} Adet) - ₺${formatTryAmount(
                               item.price * item.quantity
-                            ).toLocaleString("tr-TR")}`
+                            )} +KDV`
                         )
                         .join("\n") +
-                      `\n\nKargo: ${
-                        cargo === 0 ? "Ücretsiz" : `₺${cargo}`
-                      }\n*Genel Toplam: ₺${grandTotal.toLocaleString("tr-TR")}*`
+                      `\n\nAra Toplam (KDV Hariç): ₺${formatTryAmount(subtotalExclKdv)}` +
+                      `\nKDV (%${kdvRate}): ₺${formatTryAmount(kdvAmount)}` +
+                      `\nKDV Dahil Ürün Toplamı: ₺${formatTryAmount(subtotalInclKdv)}` +
+                      `\nKargo: ${
+                        cargo === 0 ? "Ücretsiz" : `₺${formatTryAmount(cargo)}`
+                      }\n*Genel Toplam (KDV Dahil): ₺${formatTryAmount(grandTotal)}*`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

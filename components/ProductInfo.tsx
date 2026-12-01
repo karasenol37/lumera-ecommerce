@@ -49,7 +49,8 @@ export default function ProductInfo({
       </h1>
 
       <p className="text-3xl font-bold text-[#c8a165]">
-        ₺{product.price.toLocaleString("tr-TR")}
+        ₺{product.price.toLocaleString("tr-TR")}{" "}
+        <span className="text-base font-semibold text-zinc-400">+KDV</span>
       </p>
 
       <div className="rounded-xl bg-[#181818] p-5">

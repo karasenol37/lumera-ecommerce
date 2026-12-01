@@ -92,7 +92,8 @@ export default function ProductDetailClient({
           <div className="mt-4 text-yellow-400">⭐ {product.rating}</div>
 
           <p className="mt-6 text-3xl font-bold text-[#c8a165]">
-            ₺{product.price.toLocaleString("tr-TR")}
+            ₺{product.price.toLocaleString("tr-TR")}{" "}
+            <span className="text-base font-semibold text-zinc-400">+KDV</span>
           </p>
 
           <div

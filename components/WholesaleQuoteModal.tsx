@@ -437,7 +437,7 @@ export default function WholesaleQuoteModal({
                             {item.name}
                           </p>
                           <p className="text-[11px] text-[#e5c184]">
-                            Liste Fiyatı: ₺{item.price.toLocaleString("tr-TR")}
+                            Liste Fiyatı: ₺{item.price.toLocaleString("tr-TR")} +KDV
                           </p>
                         </div>
                       </div>

@@ -484,17 +484,17 @@ export async function generateAndDownloadCatalogPdf(options: {
         // Price Box on Top Right
         ctx.textAlign = "right";
         ctx.fillStyle = "#e5c184";
-        ctx.font = "900 28px sans-serif";
+        ctx.font = "900 24px sans-serif";
         ctx.fillText(
-          `₺${Number(prod.price || 0).toLocaleString("tr-TR")}`,
+          `₺${Number(prod.price || 0).toLocaleString("tr-TR")} +KDV`,
           x + w - 25,
           y + 48
         );
         if (prod.oldPrice && prod.oldPrice > prod.price) {
           ctx.fillStyle = "#71717a";
-          ctx.font = "500 14px sans-serif";
+          ctx.font = "500 13px sans-serif";
           ctx.fillText(
-            `Liste: ₺${Number(prod.oldPrice).toLocaleString("tr-TR")}`,
+            `Liste: ₺${Number(prod.oldPrice).toLocaleString("tr-TR")} +KDV`,
             x + w - 25,
             y + 70
           );

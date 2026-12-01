@@ -7,6 +7,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { calculateShipping } from "@/lib/utils/shipping";
 import { getTelLink, getWhatsAppLink } from "@/lib/utils/whatsapp";
+import {
+  calculateCartTotals,
+  calculatePriceWithKdv,
+  formatTryAmount,
+} from "@/lib/utils/tax";
 
 export default function CheckoutPage() {
   const { cart } = useCart();
@@ -28,8 +33,14 @@ export default function CheckoutPage() {
   );
 
   const shippingInfo = calculateShipping(cart);
-  const cargo = shippingInfo.totalCargo;
-  const grandTotal = total + cargo;
+  const {
+    kdvRate,
+    subtotalExclKdv,
+    kdvAmount,
+    subtotalInclKdv,
+    cargo,
+    grandTotal,
+  } = calculateCartTotals(total, shippingInfo.totalCargo);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -198,13 +209,16 @@ export default function CheckoutPage() {
                           cart
                             .map(
                               (i, idx) =>
-                                `${idx + 1}. ${i.name}${i.selectedMaterial ? ` [Materyal: ${i.selectedMaterial}]` : ""} (${i.quantity} Adet) - ₺${(
+                                `${idx + 1}. ${i.name}${i.selectedMaterial ? ` [Materyal: ${i.selectedMaterial}]` : ""} (${i.quantity} Adet) - ₺${formatTryAmount(
                                   i.price * i.quantity
-                                ).toLocaleString("tr-TR")}`
+                                )} +KDV`
                             )
                             .join("\n") +
-                          `\n\n*Kargo:* ${cargo === 0 ? "Ücretsiz" : `₺${cargo}`}` +
-                          `\n*Toplam Tutar: ₺${grandTotal.toLocaleString("tr-TR")}*`
+                          `\n\n*Ara Toplam (KDV Hariç):* ₺${formatTryAmount(subtotalExclKdv)}` +
+                          `\n*KDV (%${kdvRate}):* ₺${formatTryAmount(kdvAmount)}` +
+                          `\n*KDV Dahil Ürün Toplamı:* ₺${formatTryAmount(subtotalInclKdv)}` +
+                          `\n*Kargo:* ${cargo === 0 ? "Ücretsiz" : `₺${formatTryAmount(cargo)}`}` +
+                          `\n*Genel Toplam (KDV Dahil): ₺${formatTryAmount(grandTotal)}*`
                       )
                     : "#"
                 }
@@ -262,17 +276,44 @@ export default function CheckoutPage() {
                     )}
                     <p className="text-xs text-[#78716c]">{item.quantity} Adet</p>
                   </div>
-                  <span className="font-bold text-[#9e773b]">
-                    ₺{(item.price * item.quantity).toLocaleString("tr-TR")}
-                  </span>
+                  <div className="text-right shrink-0">
+                    <span className="font-bold text-[#9e773b] block">
+                      ₺{formatTryAmount(item.price * item.quantity)}{" "}
+                      <span className="text-[10px] font-semibold text-[#57534e]">
+                        +KDV
+                      </span>
+                    </span>
+                    <span className="text-[10px] text-[#78716c] block">
+                      KDV Dahil: ₺
+                      {formatTryAmount(
+                        calculatePriceWithKdv(item.price * item.quantity)
+                      )}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
 
             <div className="mt-6 space-y-3 text-sm">
               <div className="flex justify-between text-[#57534e]">
-                <span>Ara Toplam</span>
-                <span className="text-[#181818] font-medium">₺{total.toLocaleString("tr-TR")}</span>
+                <span>Ara Toplam (KDV Hariç)</span>
+                <span className="text-[#181818] font-medium">
+                  ₺{formatTryAmount(subtotalExclKdv)}
+                </span>
+              </div>
+
+              <div className="flex justify-between items-center rounded-xl bg-[#f6f3ee] border border-[#e5dfd5] px-3 py-2 text-[#3f3b36]">
+                <span className="font-medium">KDV Tutarı (%{kdvRate})</span>
+                <span className="font-bold text-[#9e773b]">
+                  + ₺{formatTryAmount(kdvAmount)}
+                </span>
+              </div>
+
+              <div className="flex justify-between text-[#57534e]">
+                <span>KDV Dahil Ürün Toplamı</span>
+                <span className="text-[#181818] font-medium">
+                  ₺{formatTryAmount(subtotalInclKdv)}
+                </span>
               </div>
 
               <div className="flex flex-col gap-1 text-[#57534e]">
@@ -281,7 +322,9 @@ export default function CheckoutPage() {
                   {cargo === 0 ? (
                     <span className="text-emerald-700 font-semibold">Ücretsiz Kargo</span>
                   ) : (
-                    <span className="text-[#181818] font-semibold">₺{cargo.toLocaleString("tr-TR")}</span>
+                    <span className="text-[#181818] font-semibold">
+                      ₺{formatTryAmount(cargo)}
+                    </span>
                   )}
                 </div>
                 {!shippingInfo.isFree && (
@@ -291,10 +334,17 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="border-t border-[#eee8df] pt-4 flex justify-between text-xl font-extrabold text-[#181818]">
-                <span>Toplam</span>
-                <span className="gold-gradient-text">
-                  ₺{grandTotal.toLocaleString("tr-TR")}
+              <div className="border-t border-[#eee8df] pt-4 flex items-end justify-between text-[#181818]">
+                <div>
+                  <span className="block text-lg font-extrabold leading-tight">
+                    Genel Toplam
+                  </span>
+                  <span className="block text-[11px] font-medium text-[#78716c]">
+                    %{kdvRate} KDV dahildir
+                  </span>
+                </div>
+                <span className="text-xl font-extrabold gold-gradient-text">
+                  ₺{formatTryAmount(grandTotal)}
                 </span>
               </div>
             </div>

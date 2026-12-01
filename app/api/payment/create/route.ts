@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { initializeCheckoutForm } from "@/lib/payment/iyzico-auth";
 import Iyzipay from "iyzipay";
 import { calculateShipping } from "@/lib/utils/shipping";
+import { calculateCartTotals } from "@/lib/utils/tax";
 import { notifyNewOrder } from "@/lib/notifications";
 
 function generateId(prefix: string = "ID") {
@@ -50,11 +51,6 @@ export async function POST(req: NextRequest) {
     const buyerName = nameParts.shift() || "Müşteri";
     const buyerSurname = nameParts.join(" ") || buyerName;
 
-    const totalPrice = items.reduce(
-      (total: number, item: any) => total + item.price * item.quantity,
-      0
-    );
-
     const productIds = items.map((i: any) => Number(i.id)).filter(Boolean);
     const dbProducts = await prisma.product.findMany({
       where: { id: { in: productIds } },
@@ -65,6 +61,7 @@ export async function POST(req: NextRequest) {
       return {
         id: Number(item.id),
         name: item.name,
+        category: p?.category || item.category || "Genel",
         price: p?.price ?? item.price,
         quantity: item.quantity,
         freeShipping: p?.freeShipping ?? item.freeShipping ?? true,
@@ -72,9 +69,50 @@ export async function POST(req: NextRequest) {
       };
     });
 
+    const totalPrice = itemsWithShipping.reduce(
+      (total: number, item: any) => total + item.price * item.quantity,
+      0
+    );
+
     const shippingResult = calculateShipping(itemsWithShipping);
-    const cargo = shippingResult.totalCargo;
-    const grandTotal = totalPrice + cargo;
+    const { kdvRate, kdvAmount, cargo } = calculateCartTotals(
+      totalPrice,
+      shippingResult.totalCargo
+    );
+
+    const basketItems = itemsWithShipping.map((item: any) => ({
+      id: String(item.id),
+      name: item.name,
+      category1: item.category || "Genel",
+      itemType: Iyzipay.BASKET_ITEM_TYPE.PHYSICAL,
+      price: (item.price * item.quantity).toFixed(2),
+    }));
+
+    if (kdvAmount > 0) {
+      basketItems.push({
+        id: `KDV_${kdvRate}`,
+        name: `KDV (%${kdvRate})`,
+        category1: "Vergi",
+        itemType: Iyzipay.BASKET_ITEM_TYPE.VIRTUAL,
+        price: kdvAmount.toFixed(2),
+      });
+    }
+
+    if (cargo > 0) {
+      basketItems.push({
+        id: "CARGO_FEE",
+        name: "Kargo Ücreti",
+        category1: "Kargo",
+        itemType: Iyzipay.BASKET_ITEM_TYPE.VIRTUAL,
+        price: cargo.toFixed(2),
+      });
+    }
+
+    const grandTotal =
+      Math.round(
+        basketItems.reduce((sum: number, b: any) => sum + Number(b.price), 0) *
+          100
+      ) / 100;
 
     const pendingPayment = await prisma.pendingPayment.create({
       data: {
@@ -91,24 +129,6 @@ export async function POST(req: NextRequest) {
         total: grandTotal,
       },
     });
-
-    const basketItems = items.map((item: any) => ({
-      id: String(item.id),
-      name: item.name,
-      category1: item.category || "Genel",
-      itemType: Iyzipay.BASKET_ITEM_TYPE.PHYSICAL,
-      price: (item.price * item.quantity).toFixed(2),
-    }));
-
-    if (cargo > 0) {
-      basketItems.push({
-        id: "CARGO_FEE",
-        name: "Kargo Ücreti",
-        category1: "Kargo",
-        itemType: Iyzipay.BASKET_ITEM_TYPE.VIRTUAL,
-        price: cargo.toFixed(2),
-      });
-    }
 
     const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
     const proto = req.headers.get("x-forwarded-proto") || (host?.includes("localhost") ? "http" : "https");

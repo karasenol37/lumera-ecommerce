@@ -107,10 +107,15 @@ export default function ProductCard({
         </div>
 
         <div className="mt-2.5 sm:mt-4 border-t border-[#eee8df] pt-2.5 sm:pt-3.5">
-          <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-            <span className="text-sm sm:text-xl font-extrabold gold-gradient-text">
-              {formatPrice(price)}
-            </span>
+          <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 flex-wrap">
+            <div className="flex items-baseline gap-1">
+              <span className="text-sm sm:text-xl font-extrabold gold-gradient-text">
+                {formatPrice(price)}
+              </span>
+              <span className="text-[10px] sm:text-xs font-bold text-[#57534e]">
+                +KDV
+              </span>
+            </div>
             {oldPrice > price && (
               <span className="text-[10px] sm:text-xs text-[#78716c] line-through">
                 {formatPrice(oldPrice)}

@@ -569,19 +569,25 @@ export default function ProductDetailView({
           </div>
 
           {/* Pricing Box */}
-          <div className="rounded-3xl border border-[#e5dfd5] bg-white p-5 shadow-[0_8px_24px_rgba(24,20,15,0.05)] flex items-center justify-between">
+          <div className="rounded-3xl border border-[#e5dfd5] bg-white p-5 shadow-[0_8px_24px_rgba(24,20,15,0.05)] flex items-center justify-between gap-3 flex-wrap">
             <div>
               <div className="text-xs text-[#57534e] font-medium">
                 Özel Koleksiyon Fiyatı
               </div>
-              <div className="mt-1 flex items-baseline gap-3">
+              <div className="mt-1 flex items-baseline gap-2 flex-wrap">
                 <span className="text-3xl sm:text-4xl font-black gold-gradient-text">
                   ₺{product.price.toLocaleString("tr-TR")}
                 </span>
-                <span className="text-sm sm:text-base text-[#8a8277] line-through font-normal">
+                <span className="text-sm sm:text-base font-extrabold text-[#57534e]">
+                  +KDV
+                </span>
+                <span className="text-sm sm:text-base text-[#8a8277] line-through font-normal ml-1">
                   ₺{oldPrice.toLocaleString("tr-TR")}
                 </span>
               </div>
+              <p className="mt-1 text-[11px] text-[#78716c]">
+                KDV (%20) sepette ayrıntılı olarak hesaplanır.
+              </p>
             </div>
 
             <div
@@ -1063,7 +1069,7 @@ export default function ProductDetailView({
             ) : (
               <>
                 <span>🛍️</span>
-                <span>Sepete Ekle (₺{product.price.toLocaleString("tr-TR")})</span>
+                <span>Sepete Ekle (₺{product.price.toLocaleString("tr-TR")} +KDV)</span>
               </>
             )}
           </button>
