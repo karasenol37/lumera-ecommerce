@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
-
 export default function robots(): MetadataRoute.Robots {
   const siteUrl = getSiteUrl();
+
+  const allowList = ["/", "/api/merchant-feed.xml"];
 
   const disallowList = [
     "/admin/",
@@ -25,13 +25,18 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: allowList,
         disallow: disallowList,
       },
       {
         userAgent: "Googlebot",
-        allow: "/",
+        allow: allowList,
         disallow: disallowList,
+      },
+      {
+        userAgent: "Googlebot-Image",
+        allow: ["/", "/urun-gorseli/", "/images/", "/uploads/"],
+        disallow: ["/admin/", "/account/"],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

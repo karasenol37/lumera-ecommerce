@@ -30,7 +30,7 @@ async function findProductByIdOrSlug(idOrSlug: string) {
     return prisma.product.findUnique({
       where: { id: numericId },
       include: {
-        images: true,
+        images: { orderBy: { id: "asc" } },
         reviews: {
           where: { isApproved: true },
           orderBy: { createdAt: "desc" },
@@ -43,7 +43,7 @@ async function findProductByIdOrSlug(idOrSlug: string) {
   return prisma.product.findFirst({
     where: { slug: decodedSlug },
     include: {
-      images: true,
+      images: { orderBy: { id: "asc" } },
       reviews: {
         where: { isApproved: true },
         orderBy: { createdAt: "desc" },
@@ -108,15 +108,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? namedImagePath
     : `${siteUrl}${namedImagePath}`;
 
+  const cleanTitle = product.name.replace(/\s+/g, " ").trim();
   const canonicalUrl = `${siteUrl}/product/${product.id}`;
 
   return {
-    title: `${product.name} - ${
+    title: `${cleanTitle} - ${
       isMetal ? "Hassas Metal İşçiliği" : "Masif Ahşap Tasarım"
     }`,
     description: cleanDescription,
     keywords: [
-      product.name,
+      cleanTitle,
       product.category,
       isMetal ? "metal işçiliği" : "masif ahşap",
       isMetal ? "ateş çukuru" : "lüks bahçe mobilyası",
@@ -128,7 +129,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${product.name} | ${SITE_NAME}`,
+      title: `${cleanTitle} | ${SITE_NAME}`,
       description: cleanDescription,
       url: canonicalUrl,
       siteName: SITE_NAME,
@@ -139,13 +140,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: imageUrl,
           width: 1200,
           height: 800,
-          alt: product.name,
+          alt: cleanTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.name} | ${SITE_NAME}`,
+      title: `${cleanTitle} | ${SITE_NAME}`,
       description: cleanDescription,
       images: [imageUrl],
     },
@@ -168,7 +169,7 @@ export default async function ProductPage({ params }: Props) {
       id: productId,
     },
     include: {
-      images: true,
+      images: { orderBy: { id: "asc" } },
       reviews: {
         where: { isApproved: true },
         orderBy: { createdAt: "desc" },

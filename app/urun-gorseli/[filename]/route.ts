@@ -37,54 +37,108 @@ function isAllowedRemoteUrl(rawUrl: string): boolean {
   }
 }
 
+type ProductImageLookup = {
+  id: number;
+  name: string;
+  slug: string | null;
+  image: string;
+  isActive: boolean;
+  images: { url: string }[];
+};
+
+function pickProductImage(
+  product: Pick<ProductImageLookup, "image" | "images">,
+  galleryIndex: number
+): string {
+  if (galleryIndex <= 1) {
+    return product.image;
+  }
+  const galleryImg = product.images[galleryIndex - 2];
+  return galleryImg?.url || product.image;
+}
+
+function findMatchingProduct(
+  products: ProductImageLookup[],
+  targetSlug: string
+): ProductImageLookup | undefined {
+  const exactSlugMatch =
+    products.find((p) => p.isActive && p.slug === targetSlug) ||
+    products.find((p) => p.slug === targetSlug);
+  if (exactSlugMatch) return exactSlugMatch;
+
+  const activeNameMatch = products.find(
+    (p) =>
+      p.isActive &&
+      (createProductImageSlug(p.name) === targetSlug ||
+        (p.slug && createProductImageSlug(p.slug) === targetSlug))
+  );
+  if (activeNameMatch) return activeNameMatch;
+
+  return products.find(
+    (p) =>
+      createProductImageSlug(p.name) === targetSlug ||
+      (p.slug && createProductImageSlug(p.slug) === targetSlug)
+  );
+}
+
 async function resolveSourceFromDatabase(filename: string): Promise<string | null> {
   try {
-    const withoutExt = filename.replace(/\.[^/.]+$/, "");
-    const galleryMatch = withoutExt.match(/^(.*)-(\d+)$/);
-    const baseSlug = galleryMatch ? galleryMatch[1] : withoutExt;
-    const galleryIndex = galleryMatch ? parseInt(galleryMatch[2], 10) : 1;
+    const withoutExt = filename.replace(/\.[^/.]+$/, "").toLowerCase();
 
-    // 1. Try direct slug match
-    const directProduct = await prisma.product.findUnique({
-      where: { slug: baseSlug },
+    // 1. Fast path: try direct unique slug match for the full filename first
+    // (protects product names that naturally end with a number, e.g. "model-2")
+    const exactDirectProduct = await prisma.product.findUnique({
+      where: { slug: withoutExt },
       include: { images: { orderBy: { id: "asc" } } },
     });
 
-    if (directProduct) {
-      if (galleryIndex <= 1) {
-        return directProduct.image;
-      }
-      const galleryImg = directProduct.images[galleryIndex - 2];
-      return galleryImg?.url || directProduct.image;
+    if (exactDirectProduct) {
+      return exactDirectProduct.image;
     }
 
-    // 2. Fallback: match against slugified product name
+    // 2. Fast path: if filename ends with -N (gallery index), try direct slug match for baseSlug
+    const galleryMatch = withoutExt.match(/^(.*)-(\d+)$/);
+    if (galleryMatch) {
+      const baseSlug = galleryMatch[1];
+      const galleryIndex = parseInt(galleryMatch[2], 10);
+
+      const galleryDirectProduct = await prisma.product.findUnique({
+        where: { slug: baseSlug },
+        include: { images: { orderBy: { id: "asc" } } },
+      });
+
+      if (galleryDirectProduct) {
+        return pickProductImage(galleryDirectProduct, galleryIndex);
+      }
+    }
+
+    // 3. Fallback: match against slugified product names & slugs (preferring active products)
     const allProducts = await prisma.product.findMany({
+      orderBy: [{ isActive: "desc" }, { id: "desc" }],
       select: {
+        id: true,
         name: true,
         slug: true,
         image: true,
+        isActive: true,
         images: { select: { url: true }, orderBy: { id: "asc" } },
       },
     });
 
-    const matched = allProducts.find(
-      (p: {
-        name: string;
-        slug: string | null;
-        image: string;
-        images: { url: string }[];
-      }) =>
-        createProductImageSlug(p.name) === baseSlug ||
-        (p.slug && createProductImageSlug(p.slug) === baseSlug)
-    );
+    // Try exact full filename first (for products whose names end in numbers)
+    const exactMatched = findMatchingProduct(allProducts, withoutExt);
+    if (exactMatched) {
+      return exactMatched.image;
+    }
 
-    if (matched) {
-      if (galleryIndex <= 1) {
-        return matched.image;
+    // Then try splitting trailing -N as gallery index
+    if (galleryMatch) {
+      const baseSlug = galleryMatch[1];
+      const galleryIndex = parseInt(galleryMatch[2], 10);
+      const galleryMatched = findMatchingProduct(allProducts, baseSlug);
+      if (galleryMatched) {
+        return pickProductImage(galleryMatched, galleryIndex);
       }
-      const galleryImg = matched.images[galleryIndex - 2];
-      return galleryImg?.url || matched.image;
     }
   } catch {
     // Ignore DB errors and fall back to static file lookup
@@ -124,6 +178,10 @@ export async function GET(
       targetSource = `/images/products/${safeFilename}`;
     }
 
+    const cacheControl = kParam
+      ? "public, max-age=31536000, immutable"
+      : "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800";
+
     // Serve remote URL (e.g. Vercel Blob)
     if (
       targetSource.startsWith("http://") ||
@@ -149,8 +207,9 @@ export async function GET(
         status: 200,
         headers: {
           "Content-Type": contentType,
+          "Content-Length": String(arrayBuffer.byteLength),
           "Content-Disposition": `inline; filename="${safeFilename}"`,
-          "Cache-Control": "public, max-age=31536000, immutable",
+          "Cache-Control": cacheControl,
         },
       });
     }
@@ -170,8 +229,9 @@ export async function GET(
         status: 200,
         headers: {
           "Content-Type": defaultMime,
+          "Content-Length": String(fileBuffer.byteLength),
           "Content-Disposition": `inline; filename="${safeFilename}"`,
-          "Cache-Control": "public, max-age=31536000, immutable",
+          "Cache-Control": cacheControl,
         },
       });
     } catch {
@@ -188,8 +248,9 @@ export async function GET(
           status: 200,
           headers: {
             "Content-Type": defaultMime,
+            "Content-Length": String(fallbackBuffer.byteLength),
             "Content-Disposition": `inline; filename="${safeFilename}"`,
-            "Cache-Control": "public, max-age=31536000, immutable",
+            "Cache-Control": cacheControl,
           },
         });
       } catch {

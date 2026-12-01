@@ -138,22 +138,35 @@ export function generateProductSchema(
   product: ProductSchemaInput,
   siteUrl: string
 ) {
-  const mainImgPath = getProductImageUrl(product.image, product.name, 1);
-  const images = [
-    mainImgPath.startsWith("http") ? mainImgPath : `${siteUrl}${mainImgPath}`,
-    ...(product.images || []).map((img, idx) => {
-      const galPath = getProductImageUrl(img.url, product.name, idx + 2);
-      return galPath.startsWith("http") ? galPath : `${siteUrl}${galPath}`;
-    }),
-  ].filter(Boolean);
+  const cleanName = product.name.replace(/\s+/g, " ").trim();
+  const imageSet = new Set<string>();
 
+  const mainImgPath = getProductImageUrl(product.image, product.name, 1);
+  if (mainImgPath && mainImgPath !== "/images/no-image.jpg") {
+    imageSet.add(
+      mainImgPath.startsWith("http") ? mainImgPath : `${siteUrl}${mainImgPath}`
+    );
+  }
+
+  for (let idx = 0; idx < (product.images || []).length; idx++) {
+    const img = product.images![idx];
+    if (!img?.url) continue;
+    const galPath = getProductImageUrl(img.url, product.name, idx + 2);
+    if (galPath && galPath !== "/images/no-image.jpg") {
+      imageSet.add(
+        galPath.startsWith("http") ? galPath : `${siteUrl}${galPath}`
+      );
+    }
+  }
+
+  const images = Array.from(imageSet);
   const productUrl = `${siteUrl}/product/${product.id}`;
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${productUrl}#product`,
-    name: product.name,
+    name: cleanName,
     image: images.length > 0 ? images : undefined,
     description:
       product.description
@@ -161,7 +174,7 @@ export function generateProductSchema(
         .replace(/&nbsp;/gi, " ")
         .replace(/\s+/g, " ")
         .trim()
-        .slice(0, 500) || product.name,
+        .slice(0, 500) || cleanName,
     sku: `LUMERA-${product.id}`,
     mpn: `LUM-${product.id}`,
     brand: {

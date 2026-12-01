@@ -148,6 +148,7 @@ export async function POST(request: Request) {
   try {
     revalidatePath("/", "layout");
     revalidatePath("/sitemap.xml");
+    revalidatePath("/api/merchant-feed.xml");
   } catch {
     // ignore revalidation errors
   }

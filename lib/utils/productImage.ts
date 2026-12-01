@@ -149,8 +149,10 @@ export function decodeImageSource(encoded: string): string | null {
 }
 
 /**
- * Returns a product-named image URL (e.g., `/urun-gorseli/luxtel-izgara-ates-cukuru.jpg?k=...`)
- * so that all product images on the site have the product's name as their filename.
+ * Returns a clean, SEO-friendly product-named image URL
+ * (e.g., `/urun-gorseli/ahsap-gondol-hamak.jpg` or `/urun-gorseli/ahsap-gondol-hamak-2.jpg`)
+ * without long query parameters so Googlebot-Image and Google Merchant Center
+ * can cleanly crawl and index every product photo.
  */
 export function getProductImageUrl(
   originalUrl: string | null | undefined,
@@ -162,7 +164,7 @@ export function getProductImageUrl(
   }
 
   const trimmed = originalUrl.trim();
-  if (!trimmed) {
+  if (!trimmed || trimmed === "/images/no-image.jpg") {
     return "/images/no-image.jpg";
   }
 
@@ -171,7 +173,7 @@ export function getProductImageUrl(
     return trimmed;
   }
 
-  // If already wrapped in /urun-gorseli/, extract original source if re-indexing/renaming, or return as-is
+  // If already wrapped in /urun-gorseli/, strip legacy query strings and normalize filename
   if (trimmed.startsWith("/urun-gorseli/") || trimmed.includes("/urun-gorseli/")) {
     const queryIdx = trimmed.indexOf("?k=");
     if (queryIdx !== -1) {
@@ -179,16 +181,15 @@ export function getProductImageUrl(
       const decoded = decodeImageSource(kParam);
       if (decoded) {
         const fileName = buildProductImageFileName(productName, decoded, index);
-        return `/urun-gorseli/${fileName}?k=${kParam}`;
+        return `/urun-gorseli/${fileName}`;
       }
     }
-    return trimmed;
+    const cleanPath = trimmed.split("?")[0].split("#")[0];
+    const urunIdx = cleanPath.indexOf("/urun-gorseli/");
+    return urunIdx !== -1 ? cleanPath.slice(urunIdx) : cleanPath;
   }
 
-  // Check if local static file already has the exact product filename
   const fileName = buildProductImageFileName(productName, trimmed, index);
-  const encodedSource = encodeImageSource(trimmed);
-
-  return `/urun-gorseli/${fileName}?k=${encodedSource}`;
+  return `/urun-gorseli/${fileName}`;
 }
 
