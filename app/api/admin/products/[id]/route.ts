@@ -202,6 +202,7 @@ export async function PUT(
 
   try {
     revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
   } catch {
     // ignore revalidation errors
   }
@@ -254,6 +255,7 @@ export async function DELETE(
 
   try {
     revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
   } catch {
     // ignore revalidation errors
   }

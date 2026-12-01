@@ -112,6 +112,7 @@ export async function createProduct(formData: FormData) {
 
     try {
       revalidatePath("/", "layout");
+      revalidatePath("/sitemap.xml");
     } catch {
       // ignore revalidation errors
     }

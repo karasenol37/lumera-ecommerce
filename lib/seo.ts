@@ -156,8 +156,12 @@ export function generateProductSchema(
     name: product.name,
     image: images.length > 0 ? images : undefined,
     description:
-      product.description?.replace(/<[^>]*>?/gm, "").slice(0, 500) ||
-      product.name,
+      product.description
+        ?.replace(/<[^>]*>?/gm, " ")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 500) || product.name,
     sku: `LUMERA-${product.id}`,
     mpn: `LUM-${product.id}`,
     brand: {

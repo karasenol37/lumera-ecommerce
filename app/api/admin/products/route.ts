@@ -147,6 +147,7 @@ export async function POST(request: Request) {
 
   try {
     revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
   } catch {
     // ignore revalidation errors
   }

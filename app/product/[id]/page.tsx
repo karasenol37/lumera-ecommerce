@@ -89,7 +89,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     );
 
   const cleanDescription =
-    product.description?.replace(/<[^>]*>?/gm, "").slice(0, 160) ||
+    product.description
+      ?.replace(/<[^>]*>?/gm, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 160) ||
     `${product.name} - ${
       isWood
         ? "Premium masif ahşap ve üst düzey işçilikle"
