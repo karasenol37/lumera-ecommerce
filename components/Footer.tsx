@@ -26,7 +26,7 @@ export default async function Footer() {
   const whatsappDirectUrl = getWhatsAppLink(settings);
 
   return (
-    <footer className="relative bg-[#12100e] border-t border-[#c8a165]/15 text-zinc-400 font-light pb-24 md:pb-16">
+    <footer className="relative bg-[#0a0a0a] border-t border-white/10 text-zinc-400 font-light pb-24 md:pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-20">
         {/* Alt Katalog İndirme Alanı */}
         <CatalogDownloadButton

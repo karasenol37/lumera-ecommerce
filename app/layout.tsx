@@ -28,7 +28,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const siteUrl = getSiteUrl();
 
 export const viewport: Viewport = {
-  themeColor: "#161412",
+  themeColor: "#0e0e0e",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -118,7 +118,7 @@ export default async function RootLayout({
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
-      <body className="min-h-screen bg-[#161412] text-[#f7f3eb] selection:bg-[#c8a165] selection:text-black">
+      <body className="min-h-screen bg-[#0e0e0e] text-[#f7f3eb] selection:bg-[#c8a165] selection:text-black">
         <SiteSettingsProvider initialSettings={settings}>
           <CartProvider userId={userId}>
             <FavoriteProvider userId={userId}>

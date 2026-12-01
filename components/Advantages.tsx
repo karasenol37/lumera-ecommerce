@@ -23,7 +23,7 @@ const advantages = [
 
 export default function Advantages() {
   return (
-    <section className="relative bg-transparent py-12 sm:py-24 border-t border-b border-[#c8a165]/15 overflow-hidden">
+    <section className="relative bg-transparent py-12 sm:py-24 border-t border-b border-white/10 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
         <div className="mb-8 sm:mb-16 text-center">
           <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] sm:tracking-[0.3em] text-[#c8a165] uppercase">

@@ -92,9 +92,9 @@ export default function HeaderClient({
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full backdrop-blur-2xl bg-[#141210]/92 border-b border-[#c8a165]/15 shadow-2xl transition-all">
+      <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#0e0e0e]/95 border-b border-white/10 shadow-2xl transition-all">
         {/* Top Announcement Bar */}
-        <div className="bg-gradient-to-r from-[#12100e] via-[#1e1a15] to-[#12100e] border-b border-[#c8a165]/15 py-1.5 sm:py-2 px-3 sm:px-6">
+        <div className="bg-[#0a0a0a] border-b border-white/10 py-1.5 sm:py-2 px-3 sm:px-6">
           <div className="mx-auto flex max-w-7xl items-center justify-between text-[11px] sm:text-xs font-medium tracking-wider text-zinc-400">
             <div className="flex items-center gap-2 overflow-hidden truncate">
               <span className="inline-block h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#c8a165] animate-pulse shrink-0"></span>
@@ -395,7 +395,7 @@ export default function HeaderClient({
           />
 
           {/* Drawer Content */}
-          <div className="fixed inset-y-0 left-0 w-[85%] max-w-[360px] bg-[#141210] border-r border-[#c8a165]/15 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto z-50">
+          <div className="fixed inset-y-0 left-0 w-[85%] max-w-[360px] bg-[#0e0e0e] border-r border-white/10 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto z-50">
             <div>
               {/* Drawer Header */}
               <div className="flex items-center justify-between pb-5 border-b border-white/10">
@@ -598,7 +598,7 @@ export default function HeaderClient({
       )}
 
       {/* Sticky Mobile Bottom Navigation Bar (Visible only on mobile devices) */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#141210]/95 backdrop-blur-2xl border-t border-[#c8a165]/15 safe-bottom shadow-[0_-10px_25px_rgba(0,0,0,0.6)]">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#0e0e0e]/95 backdrop-blur-xl border-t border-white/10 safe-bottom shadow-[0_-10px_25px_rgba(0,0,0,0.7)]">
         <div className="grid grid-cols-5 items-center justify-around py-2 px-1 text-center">
           {/* Home */}
           <Link

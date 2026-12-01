@@ -426,7 +426,7 @@ export default function NewProductPage() {
 
             {mainImagePreview ? (
               <div className="relative inline-block group">
-                <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-white/20 bg-[#1a1714] p-1">
+                <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-white/20 bg-[#101010] p-1">
                   <Image
                     src={mainImagePreview}
                     alt="Ana Görsel Önizleme"
@@ -470,7 +470,7 @@ export default function NewProductPage() {
               <div className="flex flex-wrap gap-3 pb-2">
                 {galleryPreviews.map((url, idx) => (
                   <div key={idx} className="relative group">
-                    <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-white/15 bg-[#1a1714] p-1">
+                    <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-white/15 bg-[#101010] p-1">
                       <Image
                         src={url}
                         alt={`Galeri ${idx + 1}`}

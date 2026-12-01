@@ -332,13 +332,13 @@ export default function ProductDetailView({
         <div className="lg:col-span-7 space-y-4">
           {/* Large Main Display - Görselin doğal en-boy oranı korunur */}
           <div
-            className="relative overflow-hidden rounded-3xl border border-[#c8a165]/20 bg-[#1e1b17]/90 backdrop-blur-2xl shadow-2xl group select-none"
+            className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#141414] backdrop-blur-2xl shadow-2xl group select-none"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
           >
             <div
-              className="relative aspect-[4/3] sm:aspect-[4/3.2] w-full overflow-hidden bg-[radial-gradient(circle_at_center,rgba(255,248,235,0.05)_0%,rgba(22,19,16,0.95)_85%)] p-3 sm:p-6 cursor-zoom-in flex items-center justify-center"
+              className="relative aspect-[4/3] sm:aspect-[4/3.2] w-full overflow-hidden bg-[#101010] p-3 sm:p-6 cursor-zoom-in flex items-center justify-center"
               onClick={() => setIsLightboxOpen(true)}
               title="Büyük boyutta incelemek için tıklayın"
             >
@@ -508,7 +508,7 @@ export default function ProductDetailView({
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`relative h-20 w-24 sm:h-22 sm:w-28 shrink-0 overflow-hidden rounded-2xl border bg-[#1a1714] p-1.5 flex items-center justify-center transition-all cursor-pointer ${
+                  className={`relative h-20 w-24 sm:h-22 sm:w-28 shrink-0 overflow-hidden rounded-2xl border bg-[#101010] p-1.5 flex items-center justify-center transition-all cursor-pointer ${
                     activeImageIndex === idx
                       ? "border-[#c8a165] ring-2 ring-[#c8a165]/50 shadow-lg"
                       : "border-white/15 opacity-75 hover:opacity-100"
@@ -702,7 +702,7 @@ export default function ProductDetailView({
 
           {/* Öne Çıkan Temel Özellikler (Materyal & Ölçü Özeti) */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-[#c8a165]/25 bg-[#1e1b17]/90 px-4 py-3 backdrop-blur-xl">
+            <div className="rounded-2xl border border-[#c8a165]/25 bg-[#141414] px-4 py-3 backdrop-blur-xl">
               <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                 Materyal Bilgisi
               </span>
@@ -710,7 +710,7 @@ export default function ProductDetailView({
                 {productMaterial}
               </span>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-[#1e1b17]/90 px-4 py-3 backdrop-blur-xl">
+            <div className="rounded-2xl border border-white/10 bg-[#141414] px-4 py-3 backdrop-blur-xl">
               <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                 Ölçüler
               </span>
@@ -1142,7 +1142,7 @@ export default function ProductDetailView({
                     key={idx}
                     type="button"
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border bg-[#1a1714] p-1 flex items-center justify-center transition-all cursor-pointer ${
+                    className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border bg-[#101010] p-1 flex items-center justify-center transition-all cursor-pointer ${
                       activeImageIndex === idx
                         ? "border-[#c8a165] ring-2 ring-[#c8a165]"
                         : "border-white/20 opacity-60 hover:opacity-100"

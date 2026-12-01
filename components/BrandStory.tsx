@@ -1,6 +1,6 @@
 export default function BrandStory() {
   return (
-    <section className="relative bg-transparent px-4 sm:px-6 py-14 sm:py-28 text-white border-t border-[#c8a165]/15 overflow-hidden">
+    <section className="relative bg-transparent px-4 sm:px-6 py-14 sm:py-28 text-white border-t border-white/10 overflow-hidden">
       <div className="mx-auto grid max-w-7xl gap-8 sm:gap-16 md:grid-cols-2 items-center">
         <div>
           <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] sm:tracking-[0.3em] text-[#c8a165] uppercase">

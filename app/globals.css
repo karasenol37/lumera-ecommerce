@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #161412;
+  --background: #0e0e0e;
   --foreground: #f7f3eb;
   --gold-primary: #c8a165;
   --gold-light: #e5c184;
@@ -15,42 +15,33 @@
 }
 
 body {
-  background-color: #161412;
-  background-image:
-    radial-gradient(circle at 18% 6%, rgba(200, 161, 101, 0.14), transparent 44%),
-    radial-gradient(circle at 84% 26%, rgba(166, 124, 59, 0.1), transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(200, 161, 101, 0.08), transparent 52%),
-    linear-gradient(180deg, #141210 0%, #1b1814 48%, #151210 100%);
-  background-attachment: fixed;
+  background-color: #0e0e0e;
+  background-image: none;
   color: #f7f3eb;
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-/* Banner ve doğal ahşap/altın tonlarıyla tam uyumlu arka plan harmonizasyonu */
+/* Mat siyah banner ve sayfa arka planı bütünlüğü */
 .bg-\[\#090a0f\] {
-  background-color: #161412 !important;
-  background-image: radial-gradient(
-    circle at 20% 12%,
-    rgba(200, 161, 101, 0.09),
-    transparent 46%
-  );
+  background-color: #0e0e0e !important;
+  background-image: none !important;
 }
 
 .bg-\[\#0a0b10\],
 .bg-\[\#06070a\],
 .bg-\[\#0b0b0b\] {
-  background-color: #12100e !important;
+  background-color: #0a0a0a !important;
 }
 
 .bg-\[\#11131c\],
 .bg-\[\#121420\],
 .bg-\[\#1e242d\] {
-  background-color: #201c18 !important;
+  background-color: #161616 !important;
 }
 
 .bg-\[\#151920\] {
-  background-color: #1a1714 !important;
+  background-color: #111111 !important;
 }
 
 .bg-\[\#11131c\]\/80,
@@ -58,7 +49,7 @@ body {
 .bg-\[\#121420\]\/85,
 .bg-\[\#121420\]\/90,
 .bg-\[\#1e242d\]\/90 {
-  background-color: rgba(32, 28, 24, 0.88) !important;
+  background-color: rgba(22, 22, 22, 0.94) !important;
 }
 
 /* Custom Scrollbar */
@@ -66,10 +57,10 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #141210;
+  background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #332c24;
+  background: #2b2b2b;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -78,16 +69,16 @@ body {
 
 /* Glassmorphism & Gold Gradient Utilities */
 .glass-panel {
-  background: rgba(32, 28, 24, 0.82);
+  background: rgba(20, 20, 20, 0.92);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(200, 161, 101, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-panel-gold {
-  background: rgba(36, 31, 26, 0.86);
+  background: rgba(22, 22, 22, 0.94);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(200, 161, 101, 0.3);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.32);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
 }
 
 .gold-gradient-text {

@@ -337,7 +337,7 @@ export default function AdminSettingsForm({
                 </div>
 
                 {/* Görsel Önizleme */}
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#1a1714] border border-white/10 p-2 flex items-center justify-center">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#101010] border border-white/10 p-2 flex items-center justify-center">
                   <img
                     src={currentImg}
                     alt={cat.name}

@@ -88,7 +88,7 @@ export default function CartPage() {
                       src={getProductImageUrl(item.image, item.name, 1)}
                       alt={item.name}
                       title={item.name}
-                      className="h-20 w-20 sm:h-32 sm:w-32 rounded-xl object-contain bg-[#1a1714] p-1 border border-white/10 shrink-0"
+                      className="h-20 w-20 sm:h-32 sm:w-32 rounded-xl object-contain bg-[#101010] p-1 border border-white/10 shrink-0"
                     />
 
                     <div className="flex flex-1 flex-col justify-between w-full min-w-0">

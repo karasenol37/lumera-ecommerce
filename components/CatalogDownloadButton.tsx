@@ -89,7 +89,7 @@ export default function CatalogDownloadButton({
 
   if (variant === "footer") {
     return (
-      <div className="mb-10 sm:mb-14 rounded-3xl border border-[#c8a165]/35 bg-gradient-to-r from-[#181512] via-[#221d17] to-[#181512] p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="mb-10 sm:mb-14 rounded-3xl border border-[#c8a165]/30 bg-[#141414] p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 text-center md:text-left">
           <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold tracking-[0.25em] text-[#c8a165] uppercase">
             <span>📘</span>
@@ -133,7 +133,7 @@ export default function CatalogDownloadButton({
   // Default: "section" variant for Home Page
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12">
-      <div className="relative overflow-hidden rounded-3xl border border-[#c8a165]/40 bg-gradient-to-br from-[#1b1713] via-[#231e18] to-[#151210] p-7 sm:p-12 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl border border-[#c8a165]/35 bg-[#141414] p-7 sm:p-12 shadow-2xl">
         <div className=" -top-24 -right-24 absolute h-72 w-72 rounded-full bg-[#c8a165]/15 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-3 text-center lg:text-left max-w-2xl">

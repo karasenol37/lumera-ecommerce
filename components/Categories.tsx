@@ -61,10 +61,10 @@ export default async function Categories() {
           <Link
             key={category.name}
             href={`/kategori/${encodeURIComponent(category.name)}`}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#c8a165]/15 bg-[#1f1c18]/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#c8a165]/60 hover:shadow-[0_15px_35px_rgba(200,161,101,0.18)]"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#141414] backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#c8a165]/60 hover:shadow-[0_15px_35px_rgba(200,161,101,0.18)]"
           >
             {/* Görsel Konteyneri: Görsel orijinal en-boy oranıyla korunur */}
-            <div className="relative aspect-square w-full overflow-hidden bg-[radial-gradient(circle_at_center,rgba(255,248,235,0.05)_0%,rgba(22,19,16,0.92)_85%)]">
+            <div className="relative aspect-square w-full overflow-hidden bg-[#101010]">
               <Image
                 src={category.image}
                 alt={category.name}
@@ -72,9 +72,9 @@ export default async function Categories() {
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                 className="object-contain p-2.5 sm:p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1f1c18]/65 via-transparent to-transparent opacity-45 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/65 via-transparent to-transparent opacity-45 pointer-events-none" />
 
-              <div className="absolute top-2 right-2 rounded-full bg-[#161412]/80 backdrop-blur-md px-2 py-0.5 text-[8px] font-semibold tracking-wider text-[#e5c184] border border-[#c8a165]/30 shadow-sm">
+              <div className="absolute top-2 right-2 rounded-full bg-[#0e0e0e]/85 backdrop-blur-md px-2 py-0.5 text-[8px] font-semibold tracking-wider text-[#e5c184] border border-[#c8a165]/30 shadow-sm">
                 KOLEKSİYON
               </div>
             </div>

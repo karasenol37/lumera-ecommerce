@@ -578,7 +578,7 @@ export default function EditProductPage() {
             </h4>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
               {(mainImagePreview || currentMainImage) && (
-                <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-white/20 bg-[#1a1714] p-1">
+                <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-white/20 bg-[#101010] p-1">
                   <Image
                     src={mainImagePreview || currentMainImage!}
                     alt="Ana Ürün Görseli"
@@ -624,7 +624,7 @@ export default function EditProductPage() {
                   {existingGallery.map((img) => (
                     <div
                       key={img.id}
-                      className="group relative aspect-square rounded-lg overflow-hidden border border-white/10 bg-[#1a1714] p-1"
+                      className="group relative aspect-square rounded-lg overflow-hidden border border-white/10 bg-[#101010] p-1"
                     >
                       <Image
                         src={img.url}
@@ -657,7 +657,7 @@ export default function EditProductPage() {
                   {newGalleryPreviews.map((url, idx) => (
                     <div
                       key={idx}
-                      className="group relative aspect-square rounded-lg overflow-hidden border border-[#c8a165]/40 bg-[#1a1714] p-1"
+                      className="group relative aspect-square rounded-lg overflow-hidden border border-[#c8a165]/40 bg-[#101010] p-1"
                     >
                       <Image
                         src={url}

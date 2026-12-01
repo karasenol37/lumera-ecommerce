@@ -59,7 +59,7 @@ export default function ProductDetailClient({
     <main className="min-h-screen bg-[#0b0b0b] px-6 py-16 text-white">
       <div className="mx-auto max-w-7xl grid gap-10 md:grid-cols-2">
         <div>
-          <div className="h-[500px] overflow-hidden rounded-xl bg-[#1a1714] border border-white/10 p-4 flex items-center justify-center">
+          <div className="h-[500px] overflow-hidden rounded-xl bg-[#101010] border border-white/10 p-4 flex items-center justify-center">
             <img
               src={activeImage}
               alt={product.name}
@@ -73,7 +73,7 @@ export default function ProductDetailClient({
               <button
                 key={img.id}
                 onClick={() => setActiveImage(img.url)}
-                className="h-20 w-24 rounded-lg bg-[#1a1714] border border-[#333] p-1 flex items-center justify-center overflow-hidden"
+                className="h-20 w-24 rounded-lg bg-[#101010] border border-[#333] p-1 flex items-center justify-center overflow-hidden"
               >
                 <img
                   src={img.url}

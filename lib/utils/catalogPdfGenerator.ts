@@ -91,7 +91,7 @@ function drawImageContain(
 ) {
   ctx.save();
   drawRoundedRect(ctx, x, y, boxW, boxH, radius);
-  ctx.fillStyle = "#181512";
+  ctx.fillStyle = "#101010";
   ctx.fill();
   ctx.clip();
 
@@ -189,15 +189,11 @@ function drawPageHeader(
   totalPages: number
 ) {
   // Background
-  ctx.fillStyle = "#151210";
+  ctx.fillStyle = "#0e0e0e";
   ctx.fillRect(0, 0, PAGE_W, PAGE_H);
 
   // Header Banner
-  const grad = ctx.createLinearGradient(0, 0, PAGE_W, 175);
-  grad.addColorStop(0, "#12100e");
-  grad.addColorStop(0.5, "#211c16");
-  grad.addColorStop(1, "#12100e");
-  ctx.fillStyle = grad;
+  ctx.fillStyle = "#0a0a0a";
   ctx.fillRect(0, 0, PAGE_W, 175);
 
   // Gold Accent Line
@@ -247,7 +243,7 @@ function drawPageHeader(
 
 function drawPageFooter(ctx: CanvasRenderingContext2D, meta: CatalogMeta) {
   const y = PAGE_H - 72;
-  ctx.fillStyle = "#12100e";
+  ctx.fillStyle = "#0a0a0a";
   ctx.fillRect(0, y, PAGE_W, 72);
 
   ctx.fillStyle = "rgba(200, 161, 101, 0.4)";
@@ -463,9 +459,9 @@ export async function generateAndDownloadCatalogPdf(options: {
         // Card Box
         ctx.save();
         drawRoundedRect(ctx, x, y, w, cardH, 20);
-        ctx.fillStyle = "#1e1a16";
+        ctx.fillStyle = "#141414";
         ctx.fill();
-        ctx.strokeStyle = "rgba(200, 161, 101, 0.25)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.restore();
@@ -528,7 +524,7 @@ export async function generateAndDownloadCatalogPdf(options: {
             ? "Ücretsiz Kargo"
             : `Kargo: ₺${prod.shippingFee}`;
 
-        ctx.fillStyle = "#26211b";
+        ctx.fillStyle = "#1c1c1c";
         drawRoundedRect(ctx, contentX, specsY, contentW, 44, 10);
         ctx.fill();
 
@@ -599,7 +595,7 @@ export async function generateAndDownloadCatalogPdf(options: {
         // Luxury Card Container
         ctx.save();
         drawRoundedRect(ctx, x, y, w, cardH, 24);
-        ctx.fillStyle = "#1e1a16";
+        ctx.fillStyle = "#141414";
         ctx.fill();
         ctx.strokeStyle = "rgba(200, 161, 101, 0.35)";
         ctx.lineWidth = 2;
@@ -635,10 +631,10 @@ export async function generateAndDownloadCatalogPdf(options: {
         const specsBoxY = y + 96 + titleLines.length * 32 + 12;
 
         // Material & Dimensions Box
-        ctx.fillStyle = "#26211b";
+        ctx.fillStyle = "#1c1c1c";
         drawRoundedRect(ctx, contentX, specsBoxY, contentW, 82, 14);
         ctx.fill();
-        ctx.strokeStyle = "rgba(200, 161, 101, 0.18)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
         ctx.lineWidth = 1;
         ctx.stroke();
 

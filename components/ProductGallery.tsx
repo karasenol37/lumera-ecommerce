@@ -32,7 +32,7 @@ export default function ProductGallery({ mainImage, name, images }: Props) {
 
   return (
     <div>
-      <div className="h-[500px] w-full rounded-xl bg-[#1a1714] border border-white/10 p-4 flex items-center justify-center overflow-hidden">
+      <div className="h-[500px] w-full rounded-xl bg-[#101010] border border-white/10 p-4 flex items-center justify-center overflow-hidden">
         <img
           src={activeImage || "/images/no-image.jpg"}
           alt={name}
@@ -46,7 +46,7 @@ export default function ProductGallery({ mainImage, name, images }: Props) {
           <button
             key={img.id}
             onClick={() => setActiveImage(img.url)}
-            className="h-24 w-full overflow-hidden rounded-lg bg-[#1a1714] border border-white/10 p-1 flex items-center justify-center"
+            className="h-24 w-full overflow-hidden rounded-lg bg-[#101010] border border-white/10 p-1 flex items-center justify-center"
           >
             <img
               src={img.url}
